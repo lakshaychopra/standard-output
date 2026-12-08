@@ -4,17 +4,20 @@
 
 Standard Output is a daily technology magazine. Each morning at 05:00 UTC, a GitHub Actions job reads 78 feeds from engineers, researchers, newsletters and newsrooms. The job selects about 40 stories, writes the edition to `data/editions/<date>.json`, and publishes a static site to GitHub Pages.
 
-The site has no server, no database, no tracking and no client-side JavaScript. Every edition stays in the repository, so the archive is the git history.
+The site has no server, no database and no tracking. One small script, `site/book.js`, opens an issue as a book. Without the script, the pages stack and read from top to bottom. Every edition stays in the repository, so the archive is the git history.
 
 ## What an edition contains
 
 An edition is set as a run of magazine pages. Each page ends with a folio: the page number, the magazine name and the issue date. `src/render/pagination.js` gives each story its page number.
 
+On a screen at least 900 pixels wide and 620 pixels tall, the issue opens as a book. You see two pages at a time and turn them with the arrow keys, the buttons under the book, a swipe, or a click on the outer edge of a page. The address keeps the page number, so a link to `#page-18` opens that spread. On a phone, and in print, the pages stack.
+
 - The cover: the masthead, the lead headline and four cover lines with page numbers, in the color of the weekday.
-- The contents: every department with its page numbers.
+- The contents: a spread with the editor's note on the left and every department, with its feature and page number, on the right.
 - The cover story: a two-page spread with the headline on the issue color.
-- Six departments: Machine intelligence, Engineering, Systems, Security, Industry and The web. Each department has a feature, a second story and an "In brief" section in columns. Each has 5 to 7 stories.
-- The wire: the twelve links that Hacker News and Lobsters discuss most, with four places kept for Lobsters.
+- Six departments: Machine intelligence, Engineering, Systems, Security, Industry and The web. Each department opens with a feature spread: a picture or the department name on the left, the feature on the right. Pages of one to three stories follow. Each department has 5 to 7 stories.
+- The wire: the twelve links that Hacker News and Lobsters discuss most, with four places kept for Lobsters, on six per page.
+- The back cover: the time of the next issue and the links to the archive, the sources and the feed.
 - An archive page, a sources page, and an Atom feed at `/feed.xml`.
 
 ## How the selection works
@@ -94,5 +97,5 @@ The name, tagline and first issue date are in `SITE` in `src/config.js`. No othe
 - `src/signals.js` reads Hacker News and Lobsters.
 - `src/summarize.js` writes the optional standfirsts.
 - `src/render/` renders the pages. Every value from a feed passes through the escaping `html` template in `src/render/html.js`.
-- `site/` holds the static files. `base.css` styles the shell and the inner pages. `issue.css` styles the pages of an issue.
+- `site/` holds the static files. `base.css` styles the shell and the inner pages. `issue.css` styles the pages of an issue. `book.css` and `book.js` open the issue as a book.
 - `data/editions/` holds one JSON file per day.

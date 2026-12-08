@@ -4,82 +4,89 @@ import { folio } from "../src/render/folio.js";
 import { paginate } from "../src/render/pagination.js";
 
 const ids = (prefix, n) => Array.from({ length: n }, (_, i) => ({ id: `${prefix}${i}` }));
+const kinds = (book) => book.pages.map((p) => p.kind);
+const numbers = (book) => book.pages.map((p) => p.number);
 
 describe("paginate", () => {
   const parts = {
     lead: { id: "lead" },
     sections: [
       { id: "ai", stories: ids("ai", 7) },
-      { id: "web", stories: ids("web", 1) },
+      { id: "web", stories: ids("web", 4) },
     ],
   };
-  const pages = paginate(parts, 12);
+  const book = paginate(parts, ids("w", 12));
 
-  it("puts the cover story on the spread after the contents", () => {
-    assert.equal(pages.story.get("lead"), 4);
+  it("numbers the pages from 1 without a gap", () => {
+    assert.deepEqual(numbers(book), book.pages.map((_, i) => i + 1));
+    assert.equal(book.last, book.pages.length);
   });
 
-  it("gives a feature a spread, the second story a page, and four briefs a page", () => {
-    // ai opens on 6: feature 6-7, second story 8, five briefs on 9-10.
-    assert.equal(pages.section.get("ai"), 6);
-    assert.equal(pages.story.get("ai0"), 6);
-    assert.equal(pages.story.get("ai1"), 8);
-    assert.equal(pages.story.get("ai2"), 9);
-    assert.equal(pages.story.get("ai5"), 9);
-    assert.equal(pages.story.get("ai6"), 10);
+  it("opens with the cover, the contents spread and the cover story spread", () => {
+    assert.deepEqual(kinds(book).slice(0, 5), ["cover", "contents-verso", "contents-recto", "lead-verso", "lead-recto"]);
+    assert.equal(book.story.get("lead"), 4);
   });
 
-  it("starts each department after the last page of the one before", () => {
-    assert.equal(pages.section.get("web"), 11);
-    assert.equal(pages.wire, 13);
-  });
-
-  it("numbers an issue with no lead and no wire", () => {
-    const bare = paginate({ lead: null, sections: [{ id: "ai", stories: ids("x", 1) }] }, 0);
-    assert.equal(bare.section.get("ai"), 4);
-    assert.equal(bare.wire, null);
-  });
-});
-
-describe("paginate sheet ranges", () => {
-  const pages = paginate({ lead: { id: "lead" }, sections: [{ id: "ai", stories: ids("ai", 7) }, { id: "sec", stories: ids("sec", 2) }] }, 9);
-
-  it("gives every sheet the first and the last page it covers", () => {
-    assert.deepEqual(pages.sheet.get("lead"), { first: 4, last: 5 });
-    assert.deepEqual(pages.sheet.get("ai"), { first: 6, last: 10 });
-    assert.deepEqual(pages.sheet.get("sec"), { first: 11, last: 13 });
-    assert.deepEqual(pages.sheet.get("wire"), { first: 14, last: 15 });
-    assert.equal(pages.last, 15);
-  });
-
-  it("puts every story page inside the range of its sheet", () => {
-    for (const [id, page] of pages.story) {
-      const sheetId = id === "lead" ? "lead" : id.replace(/\d+$/, "");
-      const { first, last } = pages.sheet.get(sheetId);
-      assert.ok(page >= first && page <= last, `${id} on ${page} is outside ${first}-${last}`);
+  it("sets each feature as a spread that starts on a left-hand page", () => {
+    for (const p of book.pages.filter((page) => page.kind === "feature-verso")) {
+      assert.equal(p.number % 2, 0, `feature of ${p.section} starts on ${p.number}`);
+      assert.equal(book.pages[p.number].kind, "feature-recto");
     }
+    assert.equal(book.story.get("ai0"), 6);
+    assert.equal(book.section.get("ai"), 6);
   });
 
-  it("puts exactly four briefs on one page", () => {
-    const four = paginate({ lead: null, sections: [{ id: "ai", stories: ids("ai", 6) }] }, 8);
-    assert.deepEqual(four.sheet.get("ai"), { first: 4, last: 7 });
-    assert.deepEqual(four.sheet.get("wire"), { first: 8, last: 8 });
+  it("puts the other stories of a department on an even number of pages, at most three a page", () => {
+    // ai: 6 more stories on pages 8 and 9. web: 3 more stories on 12 and 13.
+    const ai = book.pages.filter((p) => p.kind === "stories" && p.section === "ai");
+    assert.deepEqual(ai.map((p) => p.stories.length), [3, 3]);
+    const web = book.pages.filter((p) => p.kind === "stories" && p.section === "web");
+    assert.deepEqual(web.map((p) => p.stories.length), [1, 2]);
+    assert.equal(book.story.get("web1"), 12);
+    assert.equal(book.story.get("web3"), 13);
+  });
+
+  it("gives the second story the first page of the department's other stories", () => {
+    const first = book.pages.find((p) => p.kind === "stories" && p.section === "ai");
+    assert.equal(first.stories[0].id, "ai1");
+    assert.equal(first.opensSection, true);
+  });
+
+  it("sets six wire links a page, then closes on the back cover", () => {
+    const wire = book.pages.filter((p) => p.kind === "wire");
+    assert.deepEqual(wire.map((p) => [p.number, p.items.length, p.start]), [[14, 6, 1], [15, 6, 7]]);
+    assert.equal(book.wire, 14);
+    assert.equal(book.pages.at(-1).kind, "back");
+    assert.equal(book.last, 16);
+  });
+
+  it("adds an opener page when a department would start on a right-hand page", () => {
+    // ai has 2 stories: feature 4-5, second story 6. web must not start on 7, so 7 opens it.
+    const odd = paginate({ lead: null, sections: [{ id: "ai", stories: ids("ai", 2) }, { id: "web", stories: ids("web", 1) }] }, []);
+    assert.deepEqual(kinds(odd), ["cover", "contents-verso", "contents-recto", "feature-verso", "feature-recto", "stories", "opener", "feature-verso", "feature-recto", "back"]);
+    assert.equal(odd.section.get("web"), 7);
+    assert.equal(odd.story.get("web0"), 8);
+    assert.equal(odd.wire, null);
+  });
+
+  it("splits seven other stories over four pages", () => {
+    const seven = paginate({ lead: null, sections: [{ id: "ai", stories: ids("ai", 8) }] }, []);
+    const pages = seven.pages.filter((p) => p.kind === "stories");
+    assert.deepEqual(pages.map((p) => p.stories.length), [1, 2, 2, 2]);
+  });
+
+  it("skips a department with no stories", () => {
+    const empty = paginate({ lead: null, sections: [{ id: "ai", stories: [] }] }, []);
+    assert.deepEqual(kinds(empty), ["cover", "contents-verso", "contents-recto", "back"]);
   });
 });
 
 describe("folio", () => {
   const edition = { issue: 3, date: "2026-12-08" };
 
-  it("prints a page range when a sheet covers more than one page", () => {
-    const out = String(folio({ first: 6, last: 10 }, edition));
-    assert.match(out, /<span class="folio-page">6–10<\/span>/);
-    assert.match(out, /folio-verso/);
-  });
-
-  it("prints one number for a one-page sheet and puts odd pages on the right", () => {
-    const out = String(folio({ first: 3, last: 3 }, edition));
-    assert.match(out, /<span class="folio-page">3<\/span>/);
-    assert.match(out, /folio-recto/);
+  it("puts an even page number on the left and an odd one on the right", () => {
+    assert.match(String(folio(6, edition)), /folio-verso[\s\S]*<span class="folio-page">6<\/span>/);
+    assert.match(String(folio(7, edition)), /folio-recto/);
   });
 
   it("prints nothing without a page", () => {

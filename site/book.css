@@ -1,0 +1,188 @@
+/* The open book. book.js adds .is-book to the root on a screen wide and tall enough for two pages.
+   The issue then shows one spread at a time on the desk, with the page strip under it.
+   Print and narrow screens keep the stacked pages of issue.css. */
+
+@media screen {
+  .is-book body {
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  .is-book .bar { display: none; }
+
+  .is-book #main {
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* One page is --pw wide. Two of them must fit the width, and one must fit the height above the strip. */
+  .is-book .book {
+    --pw: min((100vw - 4rem) / 2, (100svh - 5.25rem) * 0.76);
+    position: relative;
+    flex: none;
+    width: calc(var(--pw) * 2);
+    max-width: none;
+    height: calc(var(--pw) / 0.76);
+    margin: auto auto 0;
+    padding: 0;
+    display: block;
+    perspective: 2600px;
+    transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+
+  /* The cover and a lone last page sit in the middle of the desk, as a closed magazine would. */
+  .is-book .book[data-single="recto"] { transform: translateX(-25%); }
+  .is-book .book[data-single="verso"] { transform: translateX(25%); }
+
+  .is-book .book-page {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    aspect-ratio: auto;
+    visibility: hidden;
+    backface-visibility: hidden;
+    box-shadow: 0 1px 1px rgb(0 0 0 / 0.05), 0 18px 40px -22px rgb(0 0 0 / 0.55);
+  }
+
+  .is-book .book-page[data-side="verso"] { left: 0; }
+  .is-book .book-page[data-side="recto"] { left: 50%; }
+
+  .is-book .book-page.is-under { visibility: visible; z-index: 1; }
+  .is-book .book-page.is-open { visibility: visible; z-index: 2; }
+  .is-book .book-page.is-turning { visibility: visible; z-index: 3; }
+
+  /* A link inside the issue moves focus to its target. The turn itself shows where the reader is. */
+  .is-book .book [tabindex="-1"]:focus { outline: none; }
+
+  .is-book .page-inner {
+    overflow: hidden;
+    font-size: calc(2.7cqi * var(--fit, 1));
+  }
+
+  /* The gutter: the paper darkens where the two pages meet at the spine. */
+  .is-book .book-page::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 7%;
+    pointer-events: none;
+  }
+
+  .is-book .book-page[data-side="verso"]::after {
+    right: 0;
+    background: linear-gradient(to left, rgb(0 0 0 / 0.13), rgb(0 0 0 / 0.03) 45%, transparent);
+  }
+
+  .is-book .book-page[data-side="recto"]::after {
+    left: 0;
+    background: linear-gradient(to right, rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.04) 40%, transparent);
+  }
+
+  /* The outer edges of the open pages turn them, as a thumb at the corner would. */
+  .edge {
+    position: absolute;
+    top: 0;
+    z-index: 4;
+    width: 5%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+
+  .edge-back { left: 0; }
+  .edge-next { right: 0; }
+  .edge-back:hover { background: linear-gradient(to right, rgb(0 0 0 / 0.08), transparent); }
+  .edge-next:hover { background: linear-gradient(to left, rgb(0 0 0 / 0.08), transparent); }
+
+  /* The strip: the magazine's name, the page controls and the way out. */
+  .is-book .book-strip {
+    flex: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem;
+    height: 3.25rem;
+    margin-top: auto;
+    padding: 0 2rem;
+    font-size: 0.85rem;
+  }
+
+  .strip-name {
+    justify-self: start;
+    font-weight: 800;
+    font-stretch: 75%;
+    font-size: 1.05rem;
+    text-decoration: none;
+  }
+
+  .strip-links {
+    justify-self: end;
+    display: flex;
+    gap: 1.5rem;
+    font-weight: 500;
+  }
+
+  .strip-links a { text-decoration: none; }
+  .strip-name:hover,
+  .strip-links a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+  .book-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .book-where {
+    min-width: 9.5em;
+    text-align: center;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .book-scrub {
+    width: clamp(8rem, 14vw, 14rem);
+    accent-color: var(--ink);
+  }
+
+  .turn {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .turn:hover:not(:disabled) { border-color: var(--ink); }
+  .turn:disabled { opacity: 0.35; cursor: default; }
+
+  .turn svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .turn:focus-visible,
+  .book-scrub:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+  .is-book .book { transition: none; }
+}

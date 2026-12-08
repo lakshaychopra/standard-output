@@ -69,6 +69,13 @@ export function hostOf(url) {
   }
 }
 
+// A display headline has to fit its page, so a longer title gets a smaller size class.
+export function titleSize(title) {
+  if (title.length > 90) return "long";
+  if (title.length > 55) return "medium";
+  return "short";
+}
+
 export function editionPath(date) {
   return `/${date.replaceAll("-", "/")}/`;
 }

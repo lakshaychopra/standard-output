@@ -1,18 +1,14 @@
-// The running folio at the foot of each sheet: the page numbers on the outer edge, then the magazine and the date.
-// A sheet that covers several pages prints its range, so every page number in the contents appears on a folio.
-// The side follows the last page: even pages are left-hand pages, so their number sits on the left.
+// The running folio at the foot of a page: the page number on the outer edge, then the magazine and the date.
+// Even pages are left-hand pages, so their number sits on the left. Odd pages put it on the right.
 import { SITE } from "../config.js";
 import { longDate } from "./format.js";
 import { html } from "./html.js";
 
-// range: { first, last }, or nothing for a sheet with no page.
-export function folio(range, edition) {
-  if (!range) return "";
-  const { first, last } = range;
-  const side = last % 2 === 0 ? "verso" : "recto";
-  const label = last > first ? `${first}–${last}` : `${first}`;
+export function folio(page, edition) {
+  if (!page) return "";
+  const side = page % 2 === 0 ? "verso" : "recto";
   return html`<footer class="folio folio-${side}">
-  <span class="folio-page">${label}</span>
+  <span class="folio-page">${page}</span>
   <span class="folio-name">${SITE.name}</span>
   <span class="folio-date">No. ${edition.issue}, ${longDate(edition.date)}</span>
 </footer>`;

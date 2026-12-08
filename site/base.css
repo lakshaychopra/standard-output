@@ -1,5 +1,5 @@
 /* Standard Output
-   An issue is a run of pages: cover, contents, the cover story spread, one department per sheet, the wire.
+   An issue is a run of pages: cover, contents, the cover story spread, the departments, the wire, the back cover.
    One colour per weekday on the cover, the cover-story spread and the department rules. Everything else is ink on paper.
    Archivo (condensed, heavy) carries the masthead, department names, page numbers and folios.
    Source Serif 4 carries headlines, decks and the words under them. */
@@ -12,6 +12,7 @@
   --visited: #6F6A7A;
   --foot-bg: #17181A;
   --foot-ink: #E9EAE6;
+  --desk: #E3E3DD;
   --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --serif: "Source Serif 4", "Source Serif Pro", Georgia, serif;
   --measure: 1360px;
@@ -28,6 +29,7 @@
     --visited: #A9A3B6;
     --foot-bg: #0F1011;
     --foot-ink: #E9EAE6;
+    --desk: #0D0E0F;
     color-scheme: dark;
   }
 }
@@ -63,6 +65,8 @@ a:focus-visible {
 }
 
 h1, h2, h3, h4, p, ol, ul, figure { margin: 0; }
+
+[hidden] { display: none !important; }
 
 .skip {
   position: absolute;
@@ -123,38 +127,14 @@ h1, h2, h3, h4, p, ol, ul, figure { margin: 0; }
 .bar-nav a:hover,
 .bar-nav a[aria-current="page"] { border-bottom-color: currentColor; }
 
-/* A sheet is one page of the issue. Its running folio closes it. */
+/* An inner page: archive, sources, not found. */
 
-.sheet,
 .page {
   max-width: var(--measure);
   margin: 0 auto;
   padding: clamp(3rem, 6vw, 5.5rem) var(--gutter) 0;
   width: 100%;
 }
-
-.folio {
-  display: flex;
-  align-items: baseline;
-  gap: 1.25rem;
-  margin-top: clamp(3rem, 5vw, 4.5rem);
-  padding: 0.65rem 0 0.9rem;
-  border-top: 1px solid var(--ink);
-  font-size: 0.8rem;
-  color: var(--mute);
-  font-variant-numeric: tabular-nums;
-}
-
-.folio-recto { flex-direction: row-reverse; }
-
-.folio-page {
-  font-weight: 800;
-  font-stretch: 75%;
-  font-size: 1.15rem;
-  color: var(--ink);
-}
-
-.folio-name { font-weight: 700; color: var(--ink); }
 
 /* Previous and next issue */
 
@@ -391,8 +371,6 @@ h1, h2, h3, h4, p, ol, ul, figure { margin: 0; }
   :root:has(.cover) .bar-inner { justify-content: flex-start; }
   .bar-nav { gap: 1.1rem; }
 
-  .folio-date { display: none; }
-
   .archive-list a {
     grid-template-columns: 3rem minmax(0, 1fr);
     gap: 0.25rem 1rem;
@@ -409,6 +387,5 @@ h1, h2, h3, h4, p, ol, ul, figure { margin: 0; }
 }
 
 @media print {
-  .bar, .issues, .foot { display: none; }
-  .sheet { break-before: page; }
+  .bar, .foot, .book-strip { display: none; }
 }

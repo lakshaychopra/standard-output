@@ -1,5 +1,5 @@
-// One story at four sizes: the cover-story spread, a department feature, a second story, and a brief.
-import { discussionLinks, relativeDay, storyAnchor } from "./format.js";
+// One story as the pages print it: the two halves of a spread, and a story on a page of stories.
+import { discussionLinks, relativeDay, sectionById, storyAnchor, titleSize } from "./format.js";
 import { externalUrl, html } from "./html.js";
 
 // A Claude dek when there is one, else the publisher's own opening words.
@@ -27,11 +27,11 @@ export function byline(story) {
 
 function headline(story, level, className = "title") {
   const tag = `h${level}`;
-  return html`<${tag} class="${className}"><a href="${externalUrl(story.url)}">${story.title}</a></${tag}>`;
+  return html`<${tag} class="${className}" id="${storyAnchor(story.id)}-title"><a href="${externalUrl(story.url)}">${story.title}</a></${tag}>`;
 }
 
-// The photograph is optional. If it fails to load, the figure removes itself and the type carries the story.
-function picture(story) {
+// The photograph is optional. If it fails to load, the figure removes itself and the type carries the page.
+export function picture(story) {
   if (!story.image) return "";
   return html`<figure class="picture"><img src="${externalUrl(story.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></figure>`;
 }
@@ -40,50 +40,57 @@ function readOn(story) {
   return html`<p class="read-on"><a href="${externalUrl(story.url)}">Read it at ${story.sourceName}</a></p>`;
 }
 
-// Two facing pages: the headline on the issue colour, the words on paper.
-export function coverStory(story, date) {
-  return html`<article class="spread" id="${storyAnchor(story.id)}" aria-labelledby="${storyAnchor(story.id)}-title">
-  <div class="spread-verso">
-    <p class="kicker">Cover story</p>
-    <h2 class="spread-title" id="${storyAnchor(story.id)}-title"><a href="${externalUrl(story.url)}">${story.title}</a></h2>
-  </div>
-  <div class="spread-recto">
-    ${picture(story)}
-    ${byline(story)}
-    <p class="standfirst drop">${standfirst(story)}</p>
-    ${meta(story, date)}
-    ${readOn(story)}
-  </div>
+// The left page of the cover story: the headline on the issue colour.
+export function leadVerso(story) {
+  return html`<article class="lead-verso" id="${storyAnchor(story.id)}" aria-labelledby="${storyAnchor(story.id)}-title">
+  <p class="kicker">Cover story<span>${sectionById(story.section).name}</span></p>
+  ${headline(story, 2, `lead-title lead-title-${titleSize(story.title)}`)}
+  ${byline(story)}
 </article>`;
 }
 
-export function featureStory(story, date) {
-  return html`<article class="feature${story.image ? " has-picture" : ""}" id="${storyAnchor(story.id)}">
+// The right page of the cover story: the picture and the words.
+export function leadRecto(story, date) {
+  return html`<div class="lead-recto">
   ${picture(story)}
-  <div class="feature-text">
-    ${headline(story, 3)}
-    ${byline(story)}
-    <p class="standfirst drop">${standfirst(story)}</p>
-    ${meta(story, date)}
-  </div>
+  <p class="standfirst drop">${standfirst(story)}</p>
+  ${meta(story, date)}
+  ${readOn(story)}
+</div>`;
+}
+
+// The left page of a feature: the department name over the picture. The spread starts here, so the story's anchor does too.
+export function featureVerso(story, sectionId) {
+  const section = sectionById(sectionId);
+  return html`<div class="feature-verso" id="${storyAnchor(story.id)}">
+  <header class="department-head">
+    <h2 class="department-name">${section.name}</h2>
+    <p class="department-note">${section.note}</p>
+  </header>
+  ${picture(story)}
+</div>`;
+}
+
+// The right page of a feature: the headline and the words, set large.
+export function featureRecto(story, date) {
+  return html`<article class="feature-recto" aria-labelledby="${storyAnchor(story.id)}-title">
+  <p class="kicker">Feature</p>
+  ${headline(story, 3, "feature-title")}
+  ${byline(story)}
+  <p class="standfirst drop">${standfirst(story)}</p>
+  ${meta(story, date)}
+  ${readOn(story)}
 </article>`;
 }
 
-export function secondStory(story, date) {
-  return html`<article class="second" id="${storyAnchor(story.id)}">
+// A story on a page of stories. The page sets its size from the number of stories it holds.
+export function pageStory(story, date, { withPicture = false } = {}) {
+  const text = standfirst(story);
+  return html`<article class="story" id="${storyAnchor(story.id)}" aria-labelledby="${storyAnchor(story.id)}-title">
+  ${withPicture ? picture(story) : ""}
   ${headline(story, 3)}
   ${byline(story)}
-  <p class="standfirst">${standfirst(story)}</p>
+  ${text ? html`<p class="standfirst">${text}</p>` : ""}
   ${meta(story, date)}
 </article>`;
-}
-
-export function briefStory(story, date) {
-  const text = standfirst(story);
-  return html`<li class="brief" id="${storyAnchor(story.id)}">
-  ${headline(story, 4)}
-  ${text ? html`<p class="brief-text">${text}</p>` : ""}
-  ${byline(story)}
-  ${meta(story, date)}
-</li>`;
 }

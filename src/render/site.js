@@ -4,7 +4,7 @@ import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { editionPath } from "./format.js";
 import { atomFeed } from "./feed.js";
-import { STYLESHEETS } from "./layout.js";
+import { SCRIPTS, STYLESHEETS } from "./layout.js";
 import { archivePage, editionPage, notFoundPage, sourcesPage } from "./pages.js";
 
 const ROOT = path.resolve(import.meta.dirname, "..", "..");
@@ -19,7 +19,7 @@ async function writePage(relativePath, content) {
 
 // The stylesheet URLs carry a hash of every sheet, so a changed design is never served stale.
 async function assetVersion() {
-  const sheets = await Promise.all(STYLESHEETS.map((file) => readFile(path.join(STATIC_DIR, file))));
+  const sheets = await Promise.all([...STYLESHEETS, ...SCRIPTS].map((file) => readFile(path.join(STATIC_DIR, file))));
   const hash = sheets.reduce((acc, css) => acc.update(css), createHash("sha1"));
   return hash.digest("hex").slice(0, 10);
 }

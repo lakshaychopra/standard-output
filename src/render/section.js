@@ -1,32 +1,34 @@
-// A department: an opener with the department name, the feature, the second story, then the briefs in columns.
-import { sectionById } from "./format.js";
-import { folio } from "./folio.js";
+// The pages of a department after its feature spread, the opener that keeps a feature on a left-hand page,
+// and the way to the other issues.
+import { plural, sectionById, storyAnchor } from "./format.js";
 import { html, sitePath } from "./html.js";
-import { briefStory, featureStory, secondStory } from "./story.js";
+import { pageStory } from "./story.js";
 
-function briefs(id, stories, date) {
-  if (!stories.length) return "";
-  return html`<section class="briefs" id="${id}-briefs" aria-labelledby="${id}-briefs-title">
-  <h3 class="briefs-title" id="${id}-briefs-title">In brief</h3>
-  <ol class="briefs-list">${stories.map((story) => briefStory(story, date))}</ol>
-</section>`;
+// The running head names the department at the top of each of its pages, as a printed magazine does.
+export function runningHead(sectionId, label = sectionById(sectionId).name) {
+  return html`<p class="running-head">${label}</p>`;
 }
 
-export function department({ id, stories }, edition, pages) {
+// A right-hand page that opens a department: its name, its note and the stories that follow.
+export function opener({ section: id, stories }, book) {
   const info = sectionById(id);
-  const [first, second, ...rest] = stories;
-  return html`<section class="sheet department" id="${id}" aria-labelledby="${id}-title">
-  <header class="department-head">
-    <h2 id="${id}-title">${info.name}</h2>
-    <p class="department-note">${info.note}</p>
-  </header>
-  <div class="department-body${second ? "" : " is-single"}">
-    ${featureStory(first, edition.date)}
-    ${second ? secondStory(second, edition.date) : ""}
-  </div>
-  ${briefs(id, rest, edition.date)}
-  ${folio(pages.sheet.get(id), edition)}
-</section>`;
+  return html`<div class="opener" id="${id}">
+  <h2 class="opener-name">${info.name}</h2>
+  <p class="department-note">${info.note}</p>
+  <ol class="opener-list">${stories.map(
+    (story) => html`<li><a href="#${storyAnchor(story.id)}"><span class="opener-title">${story.title}</span><span class="opener-page">${book.story.get(story.id)}</span></a></li>`,
+  )}</ol>
+  <p class="opener-count">${plural(stories.length, "story", "stories")}</p>
+</div>`;
+}
+
+// One to three stories. The first page of a department's stories may print its first story with a picture.
+export function storiesPage({ section, stories, opensSection }, date) {
+  const withPicture = stories.length === 1 || (opensSection && stories.length === 2);
+  return html`${runningHead(section)}
+<div class="stories" data-count="${stories.length}">
+  ${stories.map((story, i) => pageStory(story, date, { withPicture: withPicture && i === 0 }))}
+</div>`;
 }
 
 export function editionNav({ previous, next }) {
