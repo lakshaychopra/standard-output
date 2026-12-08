@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Example RSS</title>
+    <item>
+      <title>[$] A native API &amp;amp; more</title>
+      <link>https://example.com/posts/one?utm_source=rss</link>
+      <dc:creator>Ada Lovelace</dc:creator>
+      <pubDate>Mon, 07 Dec 2026 10:00:00 GMT</pubDate>
+      <description><![CDATA[<p>The first paragraph of a long post that explains a native API in plain words.</p><img src="https://example.com/pixel.gif" width="1" height="1"><p>The post A native API appeared first on Example.</p>]]></description>
+      <media:content url="https://example.com/cover.jpg" medium="image"/>
+    </item>
+    <item>
+      <title>Relative link post</title>
+      <link>/posts/two</link>
+      <author>editor@example.com (Grace Hopper)</author>
+      <description><![CDATA[<p>Short</p>]]></description>
+      <content:encoded><![CDATA[<p>A much longer body that sits in content encoded and carries the real summary text.</p><img src="/images/two.png">]]></content:encoded>
+    </item>
+    <item>
+      <title></title>
+      <link>https://example.com/posts/untitled</link>
+    </item>
+    <item>
+      <title>Script link</title>
+      <link>javascript:alert(1)</link>
+    </item>
+  </channel>
+</rss>

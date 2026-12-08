@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<rss version="2.0"><channel><title>Guid feed</title>
+  <item><title>Opaque guid</title><guid isPermaLink="false">12345</guid></item>
+  <item><title>Permalink guid</title><guid>https://example.com/p/1</guid></item>
+  <item><title>Default guid</title><guid isPermaLink="true">https://example.com/p/2</guid></item>
+</channel></rss>

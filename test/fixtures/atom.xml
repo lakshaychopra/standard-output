@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Example Atom</title>
+  <entry>
+    <title type="html">Atom &lt;em&gt;entry&lt;/em&gt; title</title>
+    <link rel="replies" href="https://example.org/entry/1#comments"/>
+    <link rel="alternate" href="https://example.org/entry/1"/>
+    <author><name>Linus</name></author>
+    <published>2026-12-06T08:30:00Z</published>
+    <updated>2026-12-07T08:30:00Z</updated>
+    <summary type="html">&lt;p&gt;An Atom summary that is long enough to be used as the excerpt.&lt;/p&gt;</summary>
+    <category term="linux"/>
+  </entry>
+</feed>

@@ -1,0 +1,21 @@
+{
+  "name": "standard-output",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A daily technology magazine, assembled each morning from the feeds of engineers, researchers and writers.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node src/build.js",
+    "build:offline": "node src/build.js --offline",
+    "serve": "node scripts/serve.js",
+    "probe": "node scripts/probe-feeds.js",
+    "test": "node --test 'test/*.test.js'"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.17.0",
+    "fast-xml-parser": "5.12.1"
+  }
+}
