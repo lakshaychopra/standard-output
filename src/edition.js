@@ -67,10 +67,13 @@ function usable(item) {
 }
 
 // Only what the page needs is stored. Feed bodies stay out of the repo.
+function slimDiscussion(entry) {
+  return entry ? { points: entry.points, comments: entry.comments, discussionUrl: entry.discussionUrl } : null;
+}
+
 function slimSignal(signal) {
   if (!signal) return null;
-  const pick = (s) => (s ? { points: s.points, comments: s.comments, discussionUrl: s.discussionUrl } : null);
-  return { hn: pick(signal.hn), lobsters: pick(signal.lobsters) };
+  return { hn: slimDiscussion(signal.hn), lobsters: slimDiscussion(signal.lobsters) };
 }
 
 export function slimStory(story) {
@@ -93,8 +96,7 @@ export function slimStory(story) {
 }
 
 function slimWire(row) {
-  const pick = (s) => (s ? { points: s.points, comments: s.comments, discussionUrl: s.discussionUrl } : null);
-  return { title: row.title, url: row.url, hn: pick(row.hn), lobsters: pick(row.lobsters) };
+  return { title: row.title, url: row.url, hn: slimDiscussion(row.hn), lobsters: slimDiscussion(row.lobsters) };
 }
 
 export async function gatherCandidates(now) {

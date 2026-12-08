@@ -10,8 +10,7 @@ const DATE_FILE = /^\d{4}-\d{2}-\d{2}\.json$/;
 export async function readEditions() {
   await mkdir(DATA_DIR, { recursive: true });
   const files = (await readdir(DATA_DIR)).filter((f) => DATE_FILE.test(f)).sort();
-  const editions = await Promise.all(files.map(async (f) => JSON.parse(await readFile(path.join(DATA_DIR, f), "utf8"))));
-  return editions;
+  return Promise.all(files.map(async (f) => JSON.parse(await readFile(path.join(DATA_DIR, f), "utf8"))));
 }
 
 export async function writeEdition(edition) {
