@@ -24,6 +24,7 @@
   const soundButton = strip.querySelector(".sound-toggle");
 
   const TURN_MS = leaf ? leaf.TURN_MS : 0;
+  const TIPPING = leaf ? leaf.TIPPING : 0.5;
   const SWIPE_PX = 50;
   const DRAG_PX = 10;
   const FLICK_PX_PER_MS = 0.35;
@@ -325,13 +326,13 @@
     state.drag = { ...drag, progress, last, velocity: 0.6 * now + 0.4 * drag.velocity };
   }
 
-  // A flick decides the turn. A page let go at rest lands if it is past the middle.
+  // A flick decides the turn. A page let go at rest lands once its free edge is over the spine.
   function lands(drag, event) {
     if (event.type !== "pointerup") return false;
     const moving = event.timeStamp - drag.last.t < 100;
     const flick = moving ? -drag.velocity * drag.dir : 0;
     if (Math.abs(flick) > FLICK_PX_PER_MS) return flick > 0;
-    return drag.progress > 0.5;
+    return drag.progress >= TIPPING;
   }
 
   function onPointerUp(event) {

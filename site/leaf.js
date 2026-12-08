@@ -41,6 +41,20 @@
   const absolute = (relative) => relative.reduce((angles, a) => [...angles, (angles.at(-1) ?? 0) + a], []);
   const darkness = (deg) => SHADE * (1 - Math.abs(Math.cos((deg * Math.PI) / 180)));
 
+  // Where the free edge of the leaf is at point p of the turn, seen from above, as reach is measured.
+  const edgeReach = (p) => absolute(joints(p)).reduce((sum, a) => sum + Math.cos((a * Math.PI) / 180), 0) / STRIPS;
+
+  // The first p in [low, high] where test holds, found by halving. test must hold from that point to the end.
+  const firstWhere = (test, low, high, steps = 24) => {
+    if (steps === 0) return high;
+    const mid = (low + high) / 2;
+    return test(mid) ? firstWhere(test, low, mid, steps - 1) : firstWhere(test, mid, high, steps - 1);
+  };
+
+  // The point where the free edge crosses the spine. The curl carries it there before the hinge stands upright,
+  // so from here on the reader sees more of the page over the other side, and a page let go lands.
+  const TIPPING = firstWhere((p) => edgeReach(p) <= 0, 0, 1);
+
   // The shade at both edges of a strip is the mean of the strips that meet there, so it runs smoothly across the joints.
   function edgeShades(angles) {
     const last = angles.length - 1;
@@ -210,5 +224,5 @@
     });
   }
 
-  window.bookLeaf = Object.freeze({ TURN_MS, turn, hold, drop });
+  window.bookLeaf = Object.freeze({ TURN_MS, TIPPING, turn, hold, drop });
 })();
