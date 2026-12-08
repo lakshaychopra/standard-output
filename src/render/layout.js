@@ -3,6 +3,9 @@ import { SITE } from "../config.js";
 import { SOURCES } from "../sources.js";
 import { absoluteUrl, html, sitePath } from "./html.js";
 
+// base.css carries the shell and the inner pages; issue.css carries the pages of an issue.
+export const STYLESHEETS = Object.freeze(["base.css", "issue.css"]);
+
 const FONTS =
   "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&display=swap";
 
@@ -30,7 +33,7 @@ function head({ title, description, path, color, assetVersion }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS}">
-<link rel="stylesheet" href="${sitePath(`/styles.css?v=${assetVersion}`)}">
+${STYLESHEETS.map((file) => html`<link rel="stylesheet" href="${sitePath(`/${file}?v=${assetVersion}`)}">`)}
 </head>`;
 }
 

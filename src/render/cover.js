@@ -1,35 +1,48 @@
-// The cover: the issue colour, the wordmark, the lead story and the cover lines.
+// The cover: the issue colour, the masthead, the cover story as the cover art, and the cover lines.
 import { SITE } from "../config.js";
 import { longDate, plural, sectionById, storyAnchor } from "./format.js";
 import { html } from "./html.js";
-import { leadStory } from "./story.js";
 
-function coverLine(story) {
-  return html`<li><a href="#${storyAnchor(story.id)}"><span class="cover-section">${sectionById(story.section).name}</span><span class="cover-title">${story.title}</span></a></li>`;
+// The cover line has to fit the cover, so a longer headline gets a smaller size.
+function headlineSize(title) {
+  if (title.length > 90) return "long";
+  if (title.length > 55) return "medium";
+  return "short";
 }
 
-function folio(edition, storyCount) {
-  return html`<div class="folio">
-    <p>No. ${edition.issue}</p>
-    <p><time datetime="${edition.date}">${longDate(edition.date)}</time></p>
-    <p>${plural(storyCount, "story", "stories")} from ${plural(edition.stats.sourcesOk, "source")}</p>
-  </div>`;
+function coverLine(story, pages) {
+  return html`<li><a href="#${storyAnchor(story.id)}">
+  <span class="cover-line-section">${sectionById(story.section).name}<span class="cover-line-page">${pages.story.get(story.id)}</span></span>
+  <span class="cover-line-title">${story.title}</span>
+</a></li>`;
 }
 
-export function cover(edition, { lead, coverLines, storyCount }) {
+function coverStoryLine(lead, pages) {
+  if (!lead) return html`<p class="cover-story">No cover story today.</p>`;
+  return html`<a class="cover-story" href="#${storyAnchor(lead.id)}">
+  <span class="cover-story-source">${lead.sourceName}</span>
+  <span class="cover-story-title cover-story-${headlineSize(lead.title)}">${lead.title}</span>
+  ${lead.dek ? html`<span class="cover-story-dek">${lead.dek}</span>` : ""}
+  <span class="cover-story-page">Page ${pages.story.get(lead.id)}</span>
+</a>`;
+}
+
+export function cover(edition, { lead, coverLines, storyCount }, pages) {
   return html`<header class="cover">
   <div class="cover-inner">
-    ${folio(edition, storyCount)}
+    <div class="cover-top">
+      <p>No. ${edition.issue}</p>
+      <p>${SITE.tagline}</p>
+      <p><time datetime="${edition.date}">${longDate(edition.date)}</time></p>
+    </div>
     <h1 class="wordmark">${SITE.name}</h1>
-    <div class="cover-grid">
-      ${lead ? leadStory(lead, edition.date) : html`<p class="lead">No lead story today.</p>`}
+    <div class="cover-body">
+      ${coverStoryLine(lead, pages)}
       ${coverLines.length
-        ? html`<nav class="cover-lines" aria-label="In this issue">
-        <h2>In this issue</h2>
-        <ul>${coverLines.map(coverLine)}</ul>
-      </nav>`
+        ? html`<nav class="cover-lines" aria-label="Also in this issue"><ul>${coverLines.map((story) => coverLine(story, pages))}</ul></nav>`
         : ""}
     </div>
+    <p class="cover-foot">${plural(storyCount, "story", "stories")} from ${plural(edition.stats.sourcesOk, "source")}, ${plural(pages.last, "page")}</p>
   </div>
 </header>`;
 }

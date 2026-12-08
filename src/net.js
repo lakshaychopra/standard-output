@@ -19,8 +19,8 @@ async function request(url, { timeoutMs = DEFAULT_TIMEOUT_MS } = {}) {
   return response;
 }
 
-// A feed is a few hundred kilobytes. A host that streams without end must not fill memory.
-const DEFAULT_MAX_BYTES = 3 * 1024 * 1024;
+// Full-content feeds reach about 8 MB. The cap only stops a host that streams without end.
+const DEFAULT_MAX_BYTES = 16 * 1024 * 1024;
 
 async function readCapped(response, maxBytes) {
   const chunks = [];

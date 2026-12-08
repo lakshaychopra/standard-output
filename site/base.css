@@ -1,0 +1,414 @@
+/* Standard Output
+   An issue is a run of pages: cover, contents, the cover story spread, one department per sheet, the wire.
+   One colour per weekday on the cover, the cover-story spread and the department rules. Everything else is ink on paper.
+   Archivo (condensed, heavy) carries the masthead, department names, page numbers and folios.
+   Source Serif 4 carries headlines, decks and the words under them. */
+
+:root {
+  --paper: #F7F7F3;
+  --ink: #17181A;
+  --mute: #5E6168;
+  --rule: #D6D7D1;
+  --visited: #6F6A7A;
+  --foot-bg: #17181A;
+  --foot-ink: #E9EAE6;
+  --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Source Serif 4", "Source Serif Pro", Georgia, serif;
+  --measure: 1360px;
+  --gutter: clamp(1rem, 3.5vw, 3rem);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #151618;
+    --ink: #E9EAE6;
+    --mute: #9DA0A6;
+    --rule: #34363A;
+    --visited: #A9A3B6;
+    --foot-bg: #0F1011;
+    --foot-ink: #E9EAE6;
+    color-scheme: dark;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-padding-top: 1.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.5 var(--sans);
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  /* A short page still ends on the footer, not on blank paper. */
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+#main { flex: 1; }
+
+a { color: inherit; }
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+h1, h2, h3, h4, p, ol, ul, figure { margin: 0; }
+
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: -4rem;
+  z-index: 20;
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+}
+
+.skip:focus { top: 0.5rem; }
+
+/* Top bar: wears the issue colour so it runs straight into the cover. */
+
+.bar {
+  background: var(--issue-bg);
+  color: var(--issue-ink);
+}
+
+.bar-inner {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0.85rem var(--gutter) 0.7rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 3rem;
+}
+
+.bar-name {
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: 1.1rem;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+}
+
+/* The cover masthead names the magazine, so the bar drops its own name there. */
+:root:has(.cover) .bar-name { display: none; }
+:root:has(.cover) .bar-inner { justify-content: flex-end; }
+
+.bar-nav {
+  display: flex;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.bar-nav a {
+  text-decoration: none;
+  padding-bottom: 0.15rem;
+  border-bottom: 2px solid transparent;
+}
+
+.bar-nav a:hover,
+.bar-nav a[aria-current="page"] { border-bottom-color: currentColor; }
+
+/* A sheet is one page of the issue. Its running folio closes it. */
+
+.sheet,
+.page {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: clamp(3rem, 6vw, 5.5rem) var(--gutter) 0;
+  width: 100%;
+}
+
+.folio {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  margin-top: clamp(3rem, 5vw, 4.5rem);
+  padding: 0.65rem 0 0.9rem;
+  border-top: 1px solid var(--ink);
+  font-size: 0.8rem;
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+
+.folio-recto { flex-direction: row-reverse; }
+
+.folio-page {
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+
+.folio-name { font-weight: 700; color: var(--ink); }
+
+/* Previous and next issue */
+
+.issues {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 2rem var(--gutter) 3.5rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  width: 100%;
+}
+
+.issues a {
+  text-decoration: none;
+  font-weight: 800;
+  font-stretch: 68%;
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.issues a[rel="next"] { text-align: right; }
+
+.issues a span {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-size: 0.85rem;
+  color: var(--mute);
+}
+
+.issues a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+
+/* Inner pages share the split layout: a title on the left, the content on the right. */
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+  padding: 2.25rem 0 3.5rem;
+  border-top: 1px solid var(--ink);
+}
+
+.split > h2 {
+  grid-column: 1 / span 4;
+  font-weight: 800;
+  font-stretch: 68%;
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+/* Archive and sources */
+
+.page-head {
+  padding: clamp(2.5rem, 6vw, 5rem) 0 2.5rem;
+}
+
+.page-head h1 {
+  font-weight: 900;
+  font-stretch: 62%;
+  font-size: clamp(3.5rem, 11vw, 9rem);
+  line-height: 0.82;
+  letter-spacing: -0.02em;
+}
+
+.page-head p {
+  margin-top: 1.25rem;
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  line-height: 1.45;
+  max-width: 34em;
+  color: var(--mute);
+}
+
+.page-head p a { color: var(--ink); }
+
+.archive-month h2 {
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: 1.5rem;
+  padding: 2rem 0 0.75rem;
+}
+
+.archive-list {
+  list-style: none;
+  padding: 0 0 1rem;
+}
+
+.archive-list a {
+  display: grid;
+  grid-template-columns: 3.25rem 15rem minmax(0, 1fr) auto;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--rule);
+  text-decoration: none;
+}
+
+.swatch {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: var(--swatch-bg);
+  color: var(--swatch-ink);
+  font-weight: 800;
+  font-stretch: 70%;
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.archive-date { font-weight: 600; }
+
+.archive-lead {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+.archive-list a:hover .archive-lead { text-decoration: underline; text-underline-offset: 0.15em; }
+
+.archive-count {
+  font-size: 0.85rem;
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+
+
+.prose {
+  grid-column: 5 / -1;
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  line-height: 1.6;
+  max-width: 36em;
+}
+
+.prose p + p { margin-top: 0.9rem; }
+
+.source-list {
+  grid-column: 5 / -1;
+  list-style: none;
+  padding: 0;
+}
+
+.source-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 0.25rem 1.5rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--rule);
+  font-size: 0.95rem;
+}
+
+.source-list a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.source-list a:hover { text-decoration: underline; text-underline-offset: 0.15em; }
+
+.source-kind,
+.status {
+  color: var(--mute);
+  font-size: 0.88rem;
+}
+
+.status { font-variant-numeric: tabular-nums; }
+.status-failed { color: #B3261E; }
+
+@media (prefers-color-scheme: dark) {
+  .status-failed { color: #F2867E; }
+}
+
+/* Footer */
+
+.foot {
+  background: var(--foot-bg);
+  color: var(--foot-ink);
+}
+
+.foot-inner {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 3rem var(--gutter) 3.5rem;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.25rem 1.5rem;
+}
+
+.foot-name {
+  grid-column: 1 / span 4;
+  font-weight: 900;
+  font-stretch: 62%;
+  font-size: 2.6rem;
+  line-height: 0.85;
+}
+
+.foot-note {
+  grid-column: 5 / span 5;
+  font-family: var(--serif);
+  font-size: 1rem;
+  line-height: 1.55;
+  opacity: 0.85;
+}
+
+.foot-links {
+  grid-column: 10 / span 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.foot-links a { text-decoration: none; }
+.foot-links a:hover { text-decoration: underline; text-underline-offset: 0.15em; }
+
+/* Narrow screens */
+
+@media (max-width: 960px) {
+  .split > h2,
+  .prose,
+  .source-list,
+  .foot-name,
+  .foot-note,
+  .foot-links { grid-column: 1 / -1; }
+
+  .foot-links { flex-direction: row; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+}
+
+@media (max-width: 680px) {
+  :root:has(.cover) .bar-inner { justify-content: flex-start; }
+  .bar-nav { gap: 1.1rem; }
+
+  .folio-date { display: none; }
+
+  .archive-list a {
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: 0.25rem 1rem;
+  }
+
+  .swatch { grid-row: span 3; align-self: start; }
+  .archive-count { grid-column: 2; }
+
+  .source-list li { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+@media print {
+  .bar, .issues, .foot { display: none; }
+  .sheet { break-before: page; }
+}

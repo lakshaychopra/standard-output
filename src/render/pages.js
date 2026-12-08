@@ -2,11 +2,15 @@
 import { EDITION, SECTIONS, SITE } from "../config.js";
 import { SOURCES } from "../sources.js";
 import { storiesOf } from "../store.js";
+import { contents } from "./contents.js";
 import { cover } from "./cover.js";
+import { folio } from "./folio.js";
 import { dayMonth, editionPath, longDate, monthOf, plural, relativeDay, sectionById } from "./format.js";
 import { externalUrl, html, sitePath } from "./html.js";
 import { page } from "./layout.js";
-import { editionNav, section, sectionIndex } from "./section.js";
+import { paginate } from "./pagination.js";
+import { department, editionNav } from "./section.js";
+import { coverStory } from "./story.js";
 import { wire } from "./wire.js";
 
 const INK = Object.freeze({ bg: "#17181A", ink: "#FFFFFF" });
@@ -26,14 +30,22 @@ export function editionParts(edition) {
   };
 }
 
+function coverStorySheet(edition, lead, pages) {
+  if (!lead) return "";
+  return html`<section class="sheet cover-story-sheet" aria-label="Cover story">
+  ${coverStory(lead, edition.date)}
+  ${folio(pages.sheet.get("lead"), edition)}
+</section>`;
+}
+
 export function editionPage(edition, { path, current, assetVersion, previous, next }) {
   const parts = editionParts(edition);
-  const body = html`${cover(edition, parts)}
-${sectionIndex(parts.sections, edition.wire.length)}
-<div class="sections">
-${parts.sections.map((s) => section(s, edition.date))}
-${wire(edition.wire)}
-</div>
+  const pages = paginate(parts, edition.wire.length);
+  const body = html`${cover(edition, parts, pages)}
+${contents(edition, parts, pages)}
+${coverStorySheet(edition, parts.lead, pages)}
+${parts.sections.map((s) => department(s, edition, pages))}
+${wire(edition.wire, edition, pages)}
 ${editionNav({ previous, next })}`;
   return page({
     title: `${SITE.name}, No. ${edition.issue}: ${longDate(edition.date)}`,

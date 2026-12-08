@@ -8,8 +8,12 @@ The site has no server, no database, no tracking and no client-side JavaScript. 
 
 ## What an edition contains
 
-- The cover: the lead story and four cover lines, in the color of the weekday.
-- Six sections: Machine intelligence, Engineering, Systems, Security, Industry and The web. Each section has 5 to 7 stories.
+An edition is set as a run of magazine pages. Each page ends with a folio: the page number, the magazine name and the issue date. `src/render/pagination.js` gives each story its page number.
+
+- The cover: the masthead, the lead headline and four cover lines with page numbers, in the color of the weekday.
+- The contents: every department with its page numbers.
+- The cover story: a two-page spread with the headline on the issue color.
+- Six departments: Machine intelligence, Engineering, Systems, Security, Industry and The web. Each department has a feature, a second story and an "In brief" section in columns. Each has 5 to 7 stories.
 - The wire: the twelve links that Hacker News and Lobsters discuss most, with four places kept for Lobsters.
 - An archive page, a sources page, and an Atom feed at `/feed.xml`.
 
@@ -25,7 +29,7 @@ The site has no server, no database, no tracking and no client-side JavaScript. 
 
 The rules are in `src/rank.js`. The numbers are in `EDITION` in `src/config.js`.
 
-The build fails if the edition has any of these problems:
+If the edition has any of these problems, the build fails:
 
 - It has fewer than 15 stories.
 - It has fewer than 4 filled sections.
@@ -90,5 +94,5 @@ The name, tagline and first issue date are in `SITE` in `src/config.js`. No othe
 - `src/signals.js` reads Hacker News and Lobsters.
 - `src/summarize.js` writes the optional standfirsts.
 - `src/render/` renders the pages. Every value from a feed passes through the escaping `html` template in `src/render/html.js`.
-- `site/` holds the stylesheet and the static files.
+- `site/` holds the static files. `base.css` styles the shell and the inner pages. `issue.css` styles the pages of an issue.
 - `data/editions/` holds one JSON file per day.

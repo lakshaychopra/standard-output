@@ -1,33 +1,31 @@
-// A section: a sticky title on the left, two featured stories and a list on the right.
-import { plural, sectionById } from "./format.js";
+// A department: an opener with the department name, the feature, the second story, then the briefs in columns.
+import { sectionById } from "./format.js";
+import { folio } from "./folio.js";
 import { html, sitePath } from "./html.js";
-import { featuredStory, listStory } from "./story.js";
+import { briefStory, featureStory, secondStory } from "./story.js";
 
-export function sectionIndex(sections, wireCount) {
-  return html`<nav class="index" aria-label="Sections">
-  <div class="index-inner">
-    <ul>
-      ${sections.map((s) => html`<li><a href="#${s.id}">${sectionById(s.id).name}<span class="count">${s.stories.length}</span></a></li>`)}
-      ${wireCount ? html`<li><a href="#wire">The wire<span class="count">${wireCount}</span></a></li>` : ""}
-    </ul>
-  </div>
-</nav>`;
+function briefs(id, stories, date) {
+  if (!stories.length) return "";
+  return html`<section class="briefs" id="${id}-briefs" aria-labelledby="${id}-briefs-title">
+  <h3 class="briefs-title" id="${id}-briefs-title">In brief</h3>
+  <ol class="briefs-list">${stories.map((story) => briefStory(story, date))}</ol>
+</section>`;
 }
 
-export function section({ id, stories }, date) {
+export function department({ id, stories }, edition, pages) {
   const info = sectionById(id);
   const [first, second, ...rest] = stories;
-  return html`<section class="section" id="${id}" aria-labelledby="${id}-title">
-  <header class="section-head">
+  return html`<section class="sheet department" id="${id}" aria-labelledby="${id}-title">
+  <header class="department-head">
     <h2 id="${id}-title">${info.name}</h2>
-    <p class="section-note">${info.note}</p>
-    <p class="section-count">${plural(stories.length, "story", "stories")}</p>
+    <p class="department-note">${info.note}</p>
   </header>
-  <div class="section-body">
-    ${featuredStory(first, date, { withPicture: true })}
-    ${second ? featuredStory(second, date) : ""}
-    ${rest.length ? html`<ol class="briefs">${rest.map((story) => listStory(story, date))}</ol>` : ""}
+  <div class="department-body${second ? "" : " is-single"}">
+    ${featureStory(first, edition.date)}
+    ${second ? secondStory(second, edition.date) : ""}
   </div>
+  ${briefs(id, rest, edition.date)}
+  ${folio(pages.sheet.get(id), edition)}
 </section>`;
 }
 

@@ -10,6 +10,10 @@ const ROUTES = {
     const write = () => (res.write(chunk) ? setImmediate(write) : res.once("drain", write));
     write();
   },
+  "/full": (res) => {
+    res.writeHead(200, { "content-type": "application/atom+xml" });
+    res.end(Buffer.alloc(8 * 1024 * 1024, 0x61));
+  },
   "/latin1": (res) => {
     res.writeHead(200, { "content-type": "application/rss+xml; charset=ISO-8859-1" });
     res.end(Buffer.from([0x43, 0x61, 0x66, 0xe9])); // "Café" in Latin-1
@@ -42,6 +46,11 @@ describe("fetchText", () => {
   // Bug: a host that streams without end filled memory until the runner died.
   it("rejects a response larger than the byte cap", async () => {
     await assert.rejects(fetchText(`${base}/big`, { maxBytes: 256 * 1024, retries: 0 }), /larger than/);
+  });
+
+  // Bug: a 3 MB cap rejected Dan Luu (6.7 MB) and Phil Eaton (7.9 MB), whose feeds carry full articles.
+  it("accepts a full-content feed of 8 MB with the default cap", async () => {
+    assert.equal((await fetchText(`${base}/full`, { retries: 0 })).length, 8 * 1024 * 1024);
   });
 
   // Bug: every feed was decoded as UTF-8, so Latin-1 feeds printed replacement characters.
