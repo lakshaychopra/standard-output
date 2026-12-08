@@ -289,12 +289,13 @@
     else if (along > DRAG_PX && canHold()) grab(press, event);
   }
 
-  // The held point turns around the spine at its own distance, kept off the spine so a small move is not a big turn.
-  function holdRadius(press) {
+  // held: how far out from the spine the reader took the page, as a share of its width. That point of the page
+  // stays under the hand. It is kept off the spine, so a small move is not a big turn.
+  function holdPoint(press) {
     const box = book.getBoundingClientRect();
     const half = box.width / 2;
-    const spine = box.left + half;
-    return { spine, radius: Math.min(half, Math.max(half * 0.4, Math.abs(press.x - spine))) };
+    const held = Math.abs(press.x - (box.left + half)) / half;
+    return { half, held: Math.min(1, Math.max(0.4, held)) };
   }
 
   function grab(press, event) {
@@ -311,15 +312,17 @@
     sound?.lift();
     let done = null;
     state.flight = new Promise((resolve) => { done = resolve; }).then(afterFlip, afterFlip);
-    const hand = leaf.hold({ book, ...plan });
+    const point = holdPoint(press);
+    const hand = leaf.hold({ book, ...plan }, point.held);
     const last = { x: event.clientX, t: event.timeStamp };
     const drag = { id: event.pointerId, dir: press.dir, to: press.to, plan, hand, done, last, progress: 0, velocity: 0 };
-    follow({ ...drag, ...holdRadius(press) }, event);
+    follow({ ...drag, ...point, from: press.x }, event);
   }
 
+  // The hand is measured from where it pressed, so the page starts to move where the reader took it.
   // velocity: pixels per millisecond, smoothed over the last few moves.
   function follow(drag, event) {
-    const progress = drag.hand.follow(((event.clientX - drag.spine) * drag.dir) / drag.radius);
+    const progress = drag.hand.follow(drag.held - ((drag.from - event.clientX) * drag.dir) / drag.half);
     const ms = event.timeStamp - drag.last.t;
     const now = ms > 0 ? (event.clientX - drag.last.x) / ms : drag.velocity;
     const last = { x: event.clientX, t: event.timeStamp };

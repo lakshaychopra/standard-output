@@ -16,12 +16,7 @@
 
   // The page starts slowly as it lifts, crosses fast, and settles softly.
   const ease = (p) => (p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2);
-  const unease = (y) => (y < 0.5 ? Math.cbrt(y / 4) : 1 - Math.cbrt(2 * (1 - y)) / 2);
   const clamp = (x, low, high) => Math.min(high, Math.max(low, x));
-
-  // reach: where the held point of the page is, seen from above, as a share of its distance from the spine.
-  // 1 is flat on its own side and -1 is flat on the other side. The answer is the point in the turn with that angle.
-  const progressAt = (reach) => unease(Math.acos(clamp(reach, -1, 1)) / Math.PI);
 
   // Each joint bends a little more than the one before it, so the curl is tightest at the free edge.
   const WEIGHTS = (() => {
@@ -41,8 +36,13 @@
   const absolute = (relative) => relative.reduce((angles, a) => [...angles, (angles.at(-1) ?? 0) + a], []);
   const darkness = (deg) => SHADE * (1 - Math.abs(Math.cos((deg * Math.PI) / 180)));
 
-  // Where the free edge of the leaf is at point p of the turn, seen from above, as reach is measured.
-  const edgeReach = (p) => absolute(joints(p)).reduce((sum, a) => sum + Math.cos((a * Math.PI) / 180), 0) / STRIPS;
+  // Where a point of the leaf is at point p of the turn, seen from above, as a share of the page width from the spine.
+  // held: how far out the point is, from 0 at the spine to 1 at the free edge. Below 0 is over the other side.
+  function reachAt(p, held = 1) {
+    const span = held * STRIPS;
+    const across = (sum, a, j) => sum + Math.cos((a * Math.PI) / 180) * clamp(span - j, 0, 1);
+    return absolute(joints(p)).reduce(across, 0) / STRIPS;
+  }
 
   // The first p in [low, high] where test holds, found by halving. test must hold from that point to the end.
   const firstWhere = (test, low, high, steps = 24) => {
@@ -53,7 +53,11 @@
 
   // The point where the free edge crosses the spine. The curl carries it there before the hinge stands upright,
   // so from here on the reader sees more of the page over the other side, and a page let go lands.
-  const TIPPING = firstWhere((p) => edgeReach(p) <= 0, 0, 1);
+  const TIPPING = firstWhere((p) => reachAt(p) <= 0, 0, 1);
+
+  // The point in the turn that puts the held point of the leaf at reach, so the page stays under the reader's hand.
+  // reachAt falls as the turn goes on, so halving finds it.
+  const progressFor = (reach, held = 1) => firstWhere((p) => reachAt(p, held) <= clamp(reach, -held, held), 0, 1);
 
   // The shade at both edges of a strip is the mean of the strips that meet there, so it runs smoothly across the joints.
   function edgeShades(angles) {
@@ -192,14 +196,14 @@
     return settled(start(plan).animations);
   }
 
-  // A turn the reader holds: the leaf stays where follow puts it. On release it plays on to land, or plays
-  // back to where it started. play() on an animation at its end starts it again, so one at the end finishes.
-  function hold(plan) {
+  // A turn the reader holds at held, as reachAt measures it: the leaf stays where follow puts it. On release it plays
+  // on to land, or plays back to where it started. play() on an animation at its end starts it again, so one at the end finishes.
+  function hold(plan, held = 1) {
     const { leaf, animations } = start(plan);
     animations.forEach((a) => a.pause());
     let progress = 0;
     const follow = (reach) => {
-      progress = progressAt(reach);
+      progress = progressFor(reach, held);
       animations.forEach((a) => { a.currentTime = progress * TURN_MS; });
       return progress;
     };
@@ -224,5 +228,5 @@
     });
   }
 
-  window.bookLeaf = Object.freeze({ TURN_MS, TIPPING, turn, hold, drop });
+  window.bookLeaf = Object.freeze({ TURN_MS, TIPPING, reachAt, progressFor, turn, hold, drop });
 })();
