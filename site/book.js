@@ -1,4 +1,4 @@
-// Opens an issue as a book: two pages at a time, turned with the keys, the strip, a swipe or the page edges.
+// Opens an issue as a book: two pages at a time, turned with the keys, the strip, the page edges, or by hand.
 // Without this script, or on a small screen, the pages stack and read top to bottom.
 (() => {
   "use strict";
@@ -25,13 +25,19 @@
 
   const TURN_MS = leaf ? leaf.TURN_MS : 0;
   const SWIPE_PX = 50;
+  const DRAG_PX = 10;
+  const FLICK_PX_PER_MS = 0.35;
   const FIT_STEP = 0.04;
   const FIT_MIN = 0.7;
   const KEYS = Object.freeze({ ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 });
 
   // current: the spread on screen. target: where the reader asked to go, which runs ahead of current during a turn.
   // edges and desks: the page edges and the shadows the pages cast on the desk. They exist only while the book is open.
-  const state = { current: 0, target: 0, busy: false, flight: null, queued: null, edges: [], desks: [], touch: null };
+  // press: a pointer down on a page that can still become a drag. drag: a page the reader holds.
+  const state = {
+    current: 0, target: 0, busy: false, flight: null, queued: null,
+    edges: [], desks: [], press: null, drag: null, swallow: false,
+  };
 
   const isBook = () => root.classList.contains("is-book");
   const pageAt = (n) => pages[n - 1] || null;
@@ -111,7 +117,20 @@
     };
   }
 
-  // The leaf is a bending copy of the two faces of the turning page. The real pages show again when it lands.
+  // The leaf takes the place of the turning page, and the page under it shows.
+  function liftPage(plan) {
+    plan.under?.classList.add("is-under");
+    plan.leaving.classList.remove("is-open");
+  }
+
+  // The real pages of spread k show again, and the leaf goes.
+  function landPage(plan, k) {
+    settle(k);
+    leaf.drop(book);
+    plan.under?.classList.remove("is-under");
+  }
+
+  // The leaf is a bending copy of the two faces of the turning page.
   async function flip(to) {
     const plan = turnPlan(state.current, to);
     if (!leaf || !plan.leaving || !plan.arriving) {
@@ -120,14 +139,9 @@
     }
     book.dataset.single = single(to);
     sound?.play(TURN_MS);
-    plan.under?.classList.add("is-under");
-    const landing = leaf.turn({ book, ...plan });
-    plan.leaving.classList.remove("is-open");
-    const landed = await landing;
-    if (!landed || !isBook()) return;
-    settle(to);
-    leaf.drop(book);
-    plan.under?.classList.remove("is-under");
+    liftPage(plan);
+    const landed = await leaf.turn({ book, ...plan });
+    if (landed && isBook()) landPage(plan, to);
   }
 
   // Resolves when the book shows spread k. A request during a turn waits for it, and the last request wins.
@@ -218,22 +232,6 @@
     go(to);
   }
 
-  function onTouchStart(event) {
-    const touch = event.changedTouches[0];
-    state.touch = touch ? { x: touch.clientX, y: touch.clientY } : null;
-  }
-
-  function onTouchEnd(event) {
-    const touch = event.changedTouches[0];
-    const start = state.touch;
-    state.touch = null;
-    if (!isBook() || !start || !touch) return;
-    const dx = touch.clientX - start.x;
-    const dy = touch.clientY - start.y;
-    if (Math.abs(dx) < SWIPE_PX || Math.abs(dx) < Math.abs(dy)) return;
-    step(dx < 0 ? 1 : -1);
-  }
-
   function onStripClick(event) {
     const button = event.target.closest("[data-turn]");
     if (button && !button.disabled) step(Number(button.dataset.turn));
@@ -248,6 +246,152 @@
     edge.setAttribute("aria-hidden", "true");
     edge.addEventListener("click", () => step(n));
     return edge;
+  }
+
+  // Turning by hand. A mouse takes a page by its outer edge, so text on the page can still be selected.
+  // A finger or a pen takes the page anywhere. The leaf follows the pointer. On release, it lands or falls
+  // back by how fast it moved or, at rest, by which side of the middle it is on. Under reduced motion,
+  // or without the leaf, a drag is a swipe: the pages change at once when it ends.
+
+  const canHold = () => Boolean(leaf) && !still.matches;
+
+  // 1 for a page that turns forward, -1 for one that turns back, 0 for a press that turns nothing.
+  function dragDirection(target, pointerType) {
+    const edge = target.closest(".edge");
+    if (edge) return Number(edge.dataset.turn);
+    const page = pointerType === "mouse" ? null : target.closest(".book-page.is-open");
+    if (!page) return 0;
+    return page.dataset.side === "recto" ? 1 : -1;
+  }
+
+  function onPointerDown(event) {
+    if (!isBook() || state.busy || !event.isPrimary || event.button !== 0) return;
+    const dir = dragDirection(event.target, event.pointerType);
+    const to = clampSpread(state.current + dir);
+    state.press = dir && to !== state.current ? { id: event.pointerId, x: event.clientX, y: event.clientY, dir, to } : null;
+  }
+
+  // along: how far the pointer moved the way the page turns. across: how far it moved up or down.
+  function travel(press, event) {
+    return { along: (press.x - event.clientX) * press.dir, across: Math.abs(event.clientY - press.y) };
+  }
+
+  function onPointerMove(event) {
+    if (state.drag?.id === event.pointerId) follow(state.drag, event);
+    else if (state.press?.id === event.pointerId) weigh(state.press, event);
+  }
+
+  // A press becomes a drag when it moves the way the page turns. A move up, down or the other way is not a turn.
+  function weigh(press, event) {
+    const { along, across } = travel(press, event);
+    if (along < -DRAG_PX || (across > DRAG_PX && across > Math.abs(along))) state.press = null;
+    else if (along > DRAG_PX && canHold()) grab(press, event);
+  }
+
+  // The held point turns around the spine at its own distance, kept off the spine so a small move is not a big turn.
+  function holdRadius(press) {
+    const box = book.getBoundingClientRect();
+    const half = box.width / 2;
+    const spine = box.left + half;
+    return { spine, radius: Math.min(half, Math.max(half * 0.4, Math.abs(press.x - spine))) };
+  }
+
+  function grab(press, event) {
+    const plan = turnPlan(state.current, press.to);
+    state.press = null;
+    // A key or a link can start a turn between the press and the drag.
+    if (state.busy || !plan.leaving || !plan.arriving) return;
+    book.setPointerCapture(event.pointerId);
+    getSelection()?.removeAllRanges();
+    root.classList.add("is-dragging");
+    state.busy = true;
+    state.target = press.to;
+    liftPage(plan);
+    sound?.lift();
+    let done = null;
+    state.flight = new Promise((resolve) => { done = resolve; }).then(afterFlip, afterFlip);
+    const hand = leaf.hold({ book, ...plan });
+    const last = { x: event.clientX, t: event.timeStamp };
+    const drag = { id: event.pointerId, dir: press.dir, to: press.to, plan, hand, done, last, progress: 0, velocity: 0 };
+    follow({ ...drag, ...holdRadius(press) }, event);
+  }
+
+  // velocity: pixels per millisecond, smoothed over the last few moves.
+  function follow(drag, event) {
+    const progress = drag.hand.follow(((event.clientX - drag.spine) * drag.dir) / drag.radius);
+    const ms = event.timeStamp - drag.last.t;
+    const now = ms > 0 ? (event.clientX - drag.last.x) / ms : drag.velocity;
+    const last = { x: event.clientX, t: event.timeStamp };
+    state.drag = { ...drag, progress, last, velocity: 0.6 * now + 0.4 * drag.velocity };
+  }
+
+  // A flick decides the turn. A page let go at rest lands if it is past the middle.
+  function lands(drag, event) {
+    if (event.type !== "pointerup") return false;
+    const moving = event.timeStamp - drag.last.t < 100;
+    const flick = moving ? -drag.velocity * drag.dir : 0;
+    if (Math.abs(flick) > FLICK_PX_PER_MS) return flick > 0;
+    return drag.progress > 0.5;
+  }
+
+  function onPointerUp(event) {
+    // A touch is captured by the element it pressed. When grab moves the capture to the book, that element
+    // loses it, and the event bubbles here. Only the book losing the capture ends a drag.
+    if (event.type === "lostpointercapture" && event.target !== book) return;
+    if (state.drag?.id === event.pointerId) release(state.drag, event);
+    else if (state.press?.id === event.pointerId) swipe(state.press, event);
+  }
+
+  // The rest of the turn plays at the speed of a whole turn, so the desk shadow and the sound take its time.
+  function release(drag, event) {
+    const land = lands(drag, event);
+    const ms = Math.round((land ? 1 - drag.progress : drag.progress) * TURN_MS);
+    state.drag = null;
+    root.classList.remove("is-dragging");
+    swallowNextClick();
+    if (land) book.dataset.single = single(drag.to);
+    else state.target = state.current;
+    book.style.setProperty("--turn", `${ms}ms`);
+    if (ms > 120) sound?.play(ms, { lifted: true });
+    drag.hand.release(land).then((landed) => fall(drag, land, landed));
+  }
+
+  function fall(drag, land, landed) {
+    if (landed && isBook()) {
+      book.style.setProperty("--turn", `${TURN_MS}ms`);
+      landPage(drag.plan, land ? drag.to : state.current);
+    }
+    drag.done();
+  }
+
+  function swipe(press, event) {
+    state.press = null;
+    const { along, across } = travel(press, event);
+    if (event.type !== "pointerup" || state.busy || along < SWIPE_PX || across > along) return;
+    swallowNextClick();
+    step(press.dir);
+  }
+
+  // A drag ends with a click on what is under the pointer. That click must not turn again or follow a link.
+  function swallowNextClick() {
+    state.swallow = true;
+    setTimeout(() => { state.swallow = false; }, 0);
+  }
+
+  function onClickCapture(event) {
+    if (!state.swallow) return;
+    state.swallow = false;
+    event.preventDefault();
+    event.stopPropagation();
+  }
+
+  // The book closed while the reader held a page. close() already took the leaf away.
+  function abandonDrag() {
+    const drag = state.drag;
+    state.press = null;
+    state.drag = null;
+    root.classList.remove("is-dragging");
+    drag?.done();
   }
 
   // Fitting: a page that holds more than it has room for sets its type a little smaller, down to a floor.
@@ -312,6 +456,7 @@
     root.classList.remove("is-book");
     strip.hidden = true;
     leaf?.drop(book);
+    abandonDrag();
     [...state.edges, ...state.desks].forEach((el) => el.remove());
     state.edges = [];
     state.desks = [];
@@ -350,8 +495,12 @@
   document.addEventListener("click", onClick);
   window.addEventListener("hashchange", onHashChange);
   window.addEventListener("resize", onResize);
-  book.addEventListener("touchstart", onTouchStart, { passive: true });
-  book.addEventListener("touchend", onTouchEnd, { passive: true });
+  book.addEventListener("pointerdown", onPointerDown);
+  book.addEventListener("lostpointercapture", onPointerUp);
+  book.addEventListener("click", onClickCapture, true);
+  window.addEventListener("pointermove", onPointerMove);
+  window.addEventListener("pointerup", onPointerUp);
+  window.addEventListener("pointercancel", onPointerUp);
   book.addEventListener("load", onMedia, true);
   book.addEventListener("error", onMedia, true);
   strip.addEventListener("click", onStripClick);

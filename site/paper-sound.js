@@ -115,18 +115,31 @@
     chain(source(ac, landing, 0.15), filter(ac, "lowpass", 520), gain, out);
   }
 
-  function play(ms) {
-    if (!enabled) return;
+  // A new output for one sound, a little louder or softer each time, as no two turns are the same.
+  function begin() {
+    if (!enabled) return null;
     const ac = audio();
-    if (!ac) return;
-    const seconds = ms / 1000;
-    const t0 = ac.currentTime + 0.01;
+    if (!ac) return null;
     const out = ac.createGain();
     out.gain.value = VOLUME * (0.85 + Math.random() * 0.3);
     out.connect(ac.destination);
-    swish(ac, out, t0, seconds);
-    crackle(ac, out, t0, seconds);
-    flap(ac, out, t0 + seconds * 0.9);
+    return { ac, out, t0: ac.currentTime + 0.01 };
+  }
+
+  // A turn of ms milliseconds. A page that the reader lifted already made its crackle, so lifted skips it.
+  function play(ms, { lifted = false } = {}) {
+    const s = begin();
+    if (!s) return;
+    const seconds = ms / 1000;
+    swish(s.ac, s.out, s.t0, seconds);
+    if (!lifted) crackle(s.ac, s.out, s.t0, seconds);
+    flap(s.ac, s.out, s.t0 + seconds * 0.9);
+  }
+
+  // The crackle alone, as the reader takes hold of a page.
+  function lift() {
+    const s = begin();
+    if (s) crackle(s.ac, s.out, s.t0, 0.6);
   }
 
   function setEnabled(on) {
@@ -134,5 +147,5 @@
     saveChoice(enabled);
   }
 
-  window.paperSound = Object.freeze({ play, setEnabled, isEnabled: () => enabled });
+  window.paperSound = Object.freeze({ play, lift, setEnabled, isEnabled: () => enabled });
 })();

@@ -11,10 +11,17 @@
   const BEND = 62;
   const SHADE = 0.34;
   const SEAM = 1;
-  const TIMING = Object.freeze({ duration: TURN_MS, easing: "linear", fill: "forwards" });
+  // "both": a leaf that falls back plays in reverse, and must hold its first frame when it gets there.
+  const TIMING = Object.freeze({ duration: TURN_MS, easing: "linear", fill: "both" });
 
   // The page starts slowly as it lifts, crosses fast, and settles softly.
   const ease = (p) => (p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2);
+  const unease = (y) => (y < 0.5 ? Math.cbrt(y / 4) : 1 - Math.cbrt(2 * (1 - y)) / 2);
+  const clamp = (x, low, high) => Math.min(high, Math.max(low, x));
+
+  // reach: where the held point of the page is, seen from above, as a share of its distance from the spine.
+  // 1 is flat on its own side and -1 is flat on the other side. The answer is the point in the turn with that angle.
+  const progressAt = (reach) => unease(Math.acos(clamp(reach, -1, 1)) / Math.PI);
 
   // Each joint bends a little more than the one before it, so the curl is tightest at the free edge.
   const WEIGHTS = (() => {
@@ -148,8 +155,7 @@
     return [el.animate(frames, TIMING)];
   }
 
-  // Resolves true when the leaf lands, and false when the turn is cut short because the book closed.
-  async function turn({ book, leaving, arriving, under, beside, forward }) {
+  function start({ book, leaving, arriving, under, beside, forward }) {
     const width = leaving.offsetWidth;
     const { leaf, strips } = build({ width, slice: width / STRIPS, forward, leaving, arriving });
     book.append(leaf);
@@ -158,8 +164,42 @@
       ...castShadow(under, forward ? "left" : "right", UNDER_SHADOW),
       ...castShadow(beside, forward ? "right" : "left", LANDING_SHADOW),
     ];
+    return { leaf, animations };
+  }
+
+  // Resolves true when every animation ends, and false when one is cut short because the book closed.
+  async function settled(animations) {
     const results = await Promise.all(animations.map((a) => a.finished.then(() => true, () => false)));
     return results.every(Boolean);
+  }
+
+  // A whole turn on its own. Resolves as settled does.
+  function turn(plan) {
+    return settled(start(plan).animations);
+  }
+
+  // A turn the reader holds: the leaf stays where follow puts it. On release it plays on to land, or plays
+  // back to where it started. play() on an animation at its end starts it again, so one at the end finishes.
+  function hold(plan) {
+    const { leaf, animations } = start(plan);
+    animations.forEach((a) => a.pause());
+    let progress = 0;
+    const follow = (reach) => {
+      progress = progressAt(reach);
+      animations.forEach((a) => { a.currentTime = progress * TURN_MS; });
+      return progress;
+    };
+    const release = (land) => {
+      if (!leaf.isConnected) return Promise.resolve(false);
+      const there = land ? progress >= 1 : progress <= 0;
+      animations.forEach((a) => {
+        a.playbackRate = land ? 1 : -1;
+        if (there) a.finish();
+        else a.play();
+      });
+      return settled(animations);
+    };
+    return Object.freeze({ follow, release });
   }
 
   // Removes the leaf and its shadows. A turn still running ends as cut short.
@@ -170,5 +210,5 @@
     });
   }
 
-  window.bookLeaf = Object.freeze({ TURN_MS, turn, drop });
+  window.bookLeaf = Object.freeze({ TURN_MS, turn, hold, drop });
 })();

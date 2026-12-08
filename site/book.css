@@ -29,6 +29,8 @@
     display: block;
     perspective: 4200px;
     transition: transform var(--turn, 0.45s) cubic-bezier(0.45, 0, 0.25, 1);
+    /* A finger that drags a page turns it. Two fingers still zoom. */
+    touch-action: pinch-zoom;
   }
 
   /* The cover and a lone last page sit in the middle of the desk, as a closed magazine would. */
@@ -180,7 +182,7 @@
     padding: 0;
     border: 0;
     background: none;
-    cursor: pointer;
+    cursor: grab;
     transition: background-color 0.2s;
   }
 
@@ -188,6 +190,14 @@
   .edge-next { right: 0; }
   .edge-back:hover { background: linear-gradient(to right, rgb(0 0 0 / 0.08), transparent); }
   .edge-next:hover { background: linear-gradient(to left, rgb(0 0 0 / 0.08), transparent); }
+
+  /* While the reader holds a page, nothing on the desk is selected and the hand stays closed. */
+  .is-dragging,
+  .is-dragging * {
+    cursor: grabbing !important;
+    user-select: none;
+    -webkit-user-select: none;
+  }
 
   /* The strip: the magazine's name, the page controls and the way out. */
   .is-book .book-strip {
