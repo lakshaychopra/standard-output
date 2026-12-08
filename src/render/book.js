@@ -48,7 +48,10 @@ function controls(book) {
     <input class="book-scrub" type="range" min="0" max="${Math.floor(book.last / 2)}" value="0" aria-label="Go to pages">
     <button type="button" class="turn turn-next" data-turn="1" aria-label="Next pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </nav>
-  <nav class="strip-links" aria-label="Site"><a href="${sitePath("/archive/")}">Archive</a><a href="${sitePath("/sources/")}">Sources</a></nav>
+  <div class="strip-end">
+    <button type="button" class="turn sound-toggle" aria-pressed="true" aria-label="Page sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="sound-on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="sound-off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+    <nav class="strip-links" aria-label="Site"><a href="${sitePath("/archive/")}">Archive</a><a href="${sitePath("/sources/")}">Sources</a></nav>
+  </div>
 </div>`;
 }
 

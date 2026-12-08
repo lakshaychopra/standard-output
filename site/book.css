@@ -27,8 +27,8 @@
     margin: auto auto 0;
     padding: 0;
     display: block;
-    perspective: 2600px;
-    transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.2, 1);
+    perspective: 4200px;
+    transition: transform var(--turn, 0.45s) cubic-bezier(0.45, 0, 0.25, 1);
   }
 
   /* The cover and a lone last page sit in the middle of the desk, as a closed magazine would. */
@@ -42,8 +42,7 @@
     height: 100%;
     aspect-ratio: auto;
     visibility: hidden;
-    backface-visibility: hidden;
-    box-shadow: 0 1px 1px rgb(0 0 0 / 0.05), 0 18px 40px -22px rgb(0 0 0 / 0.55);
+    box-shadow: none;
   }
 
   .is-book .book-page[data-side="verso"] { left: 0; }
@@ -51,7 +50,97 @@
 
   .is-book .book-page.is-under { visibility: visible; z-index: 1; }
   .is-book .book-page.is-open { visibility: visible; z-index: 2; }
-  .is-book .book-page.is-turning { visibility: visible; z-index: 3; }
+
+  /* The shadow each half of the spread casts on the desk. When a page lands on an empty half, its
+     shadow grows in as the page comes down. When a half empties, the shadow goes quickly. */
+  .desk {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 14px 34px -20px rgb(0 0 0 / 0.38);
+    transition: opacity calc(var(--turn, 0.8s) * 0.4) ease-out calc(var(--turn, 0.8s) * 0.55);
+  }
+
+  .desk-verso { left: 0; }
+  .desk-recto { left: 50%; }
+
+  .book[data-single="recto"] .desk-verso,
+  .book[data-single="verso"] .desk-recto {
+    opacity: 0;
+    transition: opacity calc(var(--turn, 0.8s) * 0.3) ease-in;
+  }
+
+  /* The turning leaf, built by leaf.js. Its strips hinge one on the next, so it curls as it turns. */
+  .leaf {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
+    transform-style: preserve-3d;
+  }
+
+  .leaf-forward { left: 50%; }
+  .leaf-backward { left: 0; }
+
+  .leaf-strip {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    transform-style: preserve-3d;
+  }
+
+  .leaf-forward .leaf-strip { left: 0; transform-origin: left center; }
+  .leaf-backward .leaf-strip { right: 0; transform-origin: right center; }
+  .leaf-forward .leaf-strip .leaf-strip { left: 100%; }
+  .leaf-backward .leaf-strip .leaf-strip { right: 100%; }
+
+  /* Each face reaches a pixel past its strip, so no hairline of light shows at the joints. */
+  .leaf-face {
+    position: absolute;
+    top: 0;
+    left: -1px;
+    right: -1px;
+    height: 100%;
+    overflow: hidden;
+    background: var(--paper);
+    backface-visibility: hidden;
+  }
+
+  .leaf-back { transform: rotateY(180deg); }
+
+  .is-book .book-page.leaf-page {
+    top: 0;
+    width: var(--leaf-w);
+    height: 100%;
+    visibility: visible;
+  }
+
+  .leaf-shade {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .leaf-shade-left { background: linear-gradient(to right, rgb(28 22 14), transparent); }
+  .leaf-shade-right { background: linear-gradient(to left, rgb(28 22 14), transparent); }
+
+  /* The shadow of the leaf on the pages under it: darkest at the spine, where the leaf is closest. */
+  .turn-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .turn-shade-left { background: linear-gradient(to right, rgb(28 22 14 / 0.2), rgb(28 22 14 / 0.06) 35%, transparent 75%); }
+  .turn-shade-right { background: linear-gradient(to left, rgb(28 22 14 / 0.2), rgb(28 22 14 / 0.06) 35%, transparent 75%); }
 
   /* A link inside the issue moves focus to its target. The turn itself shows where the reader is. */
   .is-book .book [tabindex="-1"]:focus { outline: none; }
@@ -121,8 +210,14 @@
     text-decoration: none;
   }
 
-  .strip-links {
+  .strip-end {
     justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .strip-links {
     display: flex;
     gap: 1.5rem;
     font-weight: 500;
@@ -176,6 +271,9 @@
     stroke-linejoin: round;
   }
 
+  .sound-toggle[aria-pressed="true"] .sound-off,
+  .sound-toggle[aria-pressed="false"] .sound-on { display: none; }
+
   .turn:focus-visible,
   .book-scrub:focus-visible {
     outline: 2px solid var(--ink);
@@ -184,5 +282,6 @@
 }
 
 @media screen and (prefers-reduced-motion: reduce) {
-  .is-book .book { transition: none; }
+  .is-book .book,
+  .desk { transition: none; }
 }

@@ -18,14 +18,20 @@
   const wide = matchMedia("(min-width: 900px) and (min-height: 620px)");
   const still = matchMedia("(prefers-reduced-motion: reduce)");
 
-  const TURN_MS = 300;
+  // Both come from the scripts loaded before this one. Without them, a turn shows the next pages at once.
+  const leaf = window.bookLeaf || null;
+  const sound = window.paperSound || null;
+  const soundButton = strip.querySelector(".sound-toggle");
+
+  const TURN_MS = leaf ? leaf.TURN_MS : 0;
   const SWIPE_PX = 50;
   const FIT_STEP = 0.04;
   const FIT_MIN = 0.7;
   const KEYS = Object.freeze({ ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 });
 
   // current: the spread on screen. target: where the reader asked to go, which runs ahead of current during a turn.
-  const state = { current: 0, target: 0, busy: false, flight: null, queued: null, edges: [], touch: null };
+  // edges and desks: the page edges and the shadows the pages cast on the desk. They exist only while the book is open.
+  const state = { current: 0, target: 0, busy: false, flight: null, queued: null, edges: [], desks: [], touch: null };
 
   const isBook = () => root.classList.contains("is-book");
   const pageAt = (n) => pages[n - 1] || null;
@@ -91,49 +97,37 @@
     updateAddress(k);
   }
 
-  // A page turns on its spine: a right-hand page on its left edge, a left-hand page on its right edge.
-  function turn(page, fromDeg, toDeg, easing) {
-    const lifted = fromDeg === 0;
-    page.style.transformOrigin = page.dataset.side === "recto" ? "left center" : "right center";
-    page.classList.add("is-turning");
-    return page.animate(
-      [
-        { transform: `rotateY(${fromDeg}deg)`, filter: `brightness(${lifted ? 1 : 0.8})` },
-        { transform: `rotateY(${toDeg}deg)`, filter: `brightness(${lifted ? 0.8 : 1})` },
-      ],
-      { duration: TURN_MS, easing, fill: "forwards" },
-    );
-  }
-
-  function release(page, animation) {
-    page.classList.remove("is-turning");
-    page.style.removeProperty("transform-origin");
-    animation.cancel();
-  }
-
-  // A half-turn is cancelled when the book closes during it. Then the step after it must not run.
-  async function half(page, fromDeg, toDeg, easing, after = () => {}) {
-    if (!page) return;
-    const animation = turn(page, fromDeg, toDeg, easing);
-    const finished = await animation.finished.then(() => true, () => false);
-    if (finished) after();
-    release(page, animation);
-  }
-
-  // Forward: the right-hand page lifts and falls to the left, uncovering the next spread.
+  // The pages that take part in a turn. Forward: the right-hand page lifts and falls to the left.
+  // It uncovers the right-hand page under it and lands on the left-hand page beside it.
   // Backward is the mirror image. One turn covers any distance, as when a reader leafs through.
+  function turnPlan(from, to) {
+    const forward = to > from;
+    return {
+      forward,
+      leaving: pageAt(forward ? 2 * from + 1 : 2 * from),
+      arriving: pageAt(forward ? 2 * to : 2 * to + 1),
+      under: pageAt(forward ? 2 * to + 1 : 2 * to),
+      beside: pageAt(forward ? 2 * from : 2 * from + 1),
+    };
+  }
+
+  // The leaf is a bending copy of the two faces of the turning page. The real pages show again when it lands.
   async function flip(to) {
-    const forward = to > state.current;
-    const leaving = pageAt(forward ? 2 * state.current + 1 : 2 * state.current);
-    const arriving = pageAt(forward ? 2 * to : 2 * to + 1);
-    const under = pageAt(forward ? 2 * to + 1 : 2 * to);
-    const sign = forward ? 1 : -1;
+    const plan = turnPlan(state.current, to);
+    if (!leaf || !plan.leaving || !plan.arriving) {
+      settle(to);
+      return;
+    }
     book.dataset.single = single(to);
-    under?.classList.add("is-under");
-    await half(leaving, 0, -90 * sign, "cubic-bezier(0.5, 0, 0.9, 0.6)", () => leaving.classList.remove("is-open"));
-    if (!isBook()) return;
-    await half(arriving, 90 * sign, 0, "cubic-bezier(0.1, 0.4, 0.5, 1)", () => settle(to));
-    under?.classList.remove("is-under");
+    sound?.play(TURN_MS);
+    plan.under?.classList.add("is-under");
+    const landing = leaf.turn({ book, ...plan });
+    plan.leaving.classList.remove("is-open");
+    const landed = await landing;
+    if (!landed || !isBook()) return;
+    settle(to);
+    leaf.drop(book);
+    plan.under?.classList.remove("is-under");
   }
 
   // Resolves when the book shows spread k. A request during a turn waits for it, and the last request wins.
@@ -274,7 +268,8 @@
   }
 
   function onMedia(event) {
-    const page = event.target.tagName === "IMG" ? event.target.closest(".book-page") : null;
+    // An image in a copy on the turning leaf needs no fit: the copy keeps the size of the real page.
+    const page = event.target.tagName === "IMG" ? event.target.closest(".book-page:not(.leaf-page)") : null;
     if (page && isBook()) requestAnimationFrame(() => fit(page));
   }
 
@@ -286,20 +281,29 @@
 
   // Opening and closing the book
 
+  // The shadow under each half of the spread. It fades in as a page lands on an empty half, instead of
+  // appearing with the page. book.css times the fade from --turn.
+  function makeDesk(side) {
+    const desk = document.createElement("div");
+    desk.className = `desk desk-${side}`;
+    desk.setAttribute("aria-hidden", "true");
+    return desk;
+  }
+
   function open() {
     root.classList.add("is-book");
     strip.hidden = false;
+    book.style.setProperty("--turn", `${TURN_MS}ms`);
     state.edges = [makeEdge(-1), makeEdge(1)];
-    book.append(...state.edges);
+    state.desks = [makeDesk("verso"), makeDesk("recto")];
+    book.append(...state.desks, ...state.edges);
     settle(spreadFromHash());
     fitAll();
   }
 
   function resetPage(page) {
-    page.getAnimations().forEach((animation) => animation.cancel());
     page.inert = false;
-    page.classList.remove("is-open", "is-under", "is-turning");
-    page.style.removeProperty("transform-origin");
+    page.classList.remove("is-open", "is-under");
     page.querySelector(".page-inner")?.style.removeProperty("--fit");
   }
 
@@ -307,12 +311,34 @@
     const page = pagesOf(state.current)[0];
     root.classList.remove("is-book");
     strip.hidden = true;
-    state.edges.forEach((edge) => edge.remove());
+    leaf?.drop(book);
+    [...state.edges, ...state.desks].forEach((el) => el.remove());
     state.edges = [];
+    state.desks = [];
+    book.style.removeProperty("--turn");
     pages.forEach(resetPage);
     delete book.dataset.spread;
     delete book.dataset.single;
     page?.scrollIntoView({ block: "start" });
+  }
+
+  // The page sound
+
+  function showSound() {
+    soundButton.setAttribute("aria-pressed", String(sound.isEnabled()));
+  }
+
+  function onSoundClick() {
+    sound.setEnabled(!sound.isEnabled());
+    showSound();
+  }
+
+  function setUpSound() {
+    if (!soundButton) return;
+    soundButton.hidden = !sound;
+    if (!sound) return;
+    showSound();
+    soundButton.addEventListener("click", onSoundClick);
   }
 
   function sync() {
@@ -332,6 +358,7 @@
   scrub.addEventListener("input", () => go(Number(scrub.value), { animate: false }));
   wide.addEventListener("change", sync);
 
+  setUpSound();
   sync();
   document.fonts?.ready.then(fitAll);
 })();

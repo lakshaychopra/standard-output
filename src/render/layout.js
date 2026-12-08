@@ -6,7 +6,8 @@ import { absoluteUrl, html, sitePath } from "./html.js";
 // base.css carries the shell and the inner pages. issue.css carries the pages of an issue, and book.css opens them as a book.
 export const STYLESHEETS = Object.freeze(["base.css", "issue.css", "book.css"]);
 // book.js turns the pages. Without it, the pages of an issue stack and read top to bottom.
-export const SCRIPTS = Object.freeze(["book.js"]);
+// Order matters: book.js uses the globals that the two scripts before it define.
+export const SCRIPTS = Object.freeze(["paper-sound.js", "leaf.js", "book.js"]);
 
 const FONTS =
   "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&display=swap";
