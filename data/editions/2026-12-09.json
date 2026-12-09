@@ -7,7 +7,7 @@
     "bg": "#0B7A5C",
     "ink": "#FFFFFF"
   },
-  "generatedAt": "2026-12-09T08:35:48.400Z",
+  "generatedAt": "2026-12-09T08:38:06.528Z",
   "leadId": "simonw:https://simonwillison.net/2026/Dec/9/dbshare-town/",
   "coverIds": [
     "krebs:https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
@@ -167,22 +167,6 @@
           "section": "engineering",
           "signal": null,
           "score": 3.59
-        },
-        {
-          "id": "tidyfirst:https://newsletter.kentbeck.com/p/human-need-flow",
-          "url": "https://newsletter.kentbeck.com/p/human-need-flow",
-          "title": "Human Need: Flow",
-          "dek": null,
-          "excerpt": "Attention comes in quanta: 0.1 seconds of delay is instantaneous 1 second makes it easy to stay on task 10 seconds makes it easy to lose your train of thought 1 minute & you’re doom scrolling What would the genie look like…",
-          "author": "Kent Beck",
-          "published": "2026-12-08T14:02:14.000Z",
-          "image": "https://substack-post-media.s3.amazonaws.com/public/images/d73d5be9-1255-45e5-92ed-dd8ff394675d_2166x1284.png",
-          "sourceId": "tidyfirst",
-          "sourceName": "Tidy First?",
-          "kind": "newsletter",
-          "section": "engineering",
-          "signal": null,
-          "score": 3.44
         },
         {
           "id": "github:https://blog.github.com/security/secure-your-repository-in-two-minutes-gh-secure/",
@@ -368,7 +352,7 @@
           "kind": "newsletter",
           "section": "security",
           "signal": null,
-          "score": 2.94
+          "score": 2.93
         },
         {
           "id": "bleeping:https://www.bleepingcomputer.com/news/security/sap-patches-max-severity-flaws-in-commerce-cloud-api-gateway/",
@@ -384,7 +368,7 @@
           "kind": "news",
           "section": "security",
           "signal": null,
-          "score": 1.65
+          "score": 1.64
         },
         {
           "id": "bleeping:https://www.bleepingcomputer.com/news/security/anthropic-blocks-ai-assisted-cryptanalysis-amid-fears-of-ecc-weakness/",
@@ -437,7 +421,7 @@
           "kind": "news",
           "section": "industry",
           "signal": null,
-          "score": 2.38
+          "score": 2.37
         },
         {
           "id": "lenny:https://www.lennysnewsletter.com/p/the-management-training-you-never",
@@ -596,8 +580,8 @@
       "title": "Nano Banana 3",
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
       "hn": {
-        "points": 1028,
-        "comments": 495,
+        "points": 1030,
+        "comments": 496,
         "discussionUrl": "https://news.ycombinator.com/item?id=50810966"
       },
       "lobsters": null
@@ -606,7 +590,7 @@
       "title": "On Donald Knuth’s lecture “Claude and The Art of Computer Programming”",
       "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
       "hn": {
-        "points": 850,
+        "points": 851,
         "comments": 563,
         "discussionUrl": "https://news.ycombinator.com/item?id=50809071"
       },
@@ -616,8 +600,8 @@
       "title": "Ask HN: I'm burned out",
       "url": "https://news.ycombinator.com/item?id=50808749",
       "hn": {
-        "points": 848,
-        "comments": 462,
+        "points": 850,
+        "comments": 466,
         "discussionUrl": "https://news.ycombinator.com/item?id=50808749"
       },
       "lobsters": null
@@ -626,7 +610,7 @@
       "title": "The EU is sneaking Chat Control through the backdoor",
       "url": "https://www.thomasfazi.com/p/the-eu-is-sneaking-mass-surveillance",
       "hn": {
-        "points": 833,
+        "points": 835,
         "comments": 308,
         "discussionUrl": "https://news.ycombinator.com/item?id=50810882"
       },
@@ -636,7 +620,7 @@
       "title": "Security Update Regarding HashiCorp CI Systems",
       "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
       "hn": {
-        "points": 778,
+        "points": 779,
         "comments": 333,
         "discussionUrl": "https://news.ycombinator.com/item?id=50807594"
       },
@@ -646,7 +630,7 @@
       "title": "Alpöge claims proofs for ABC, Vojta, and other major number theory conjectures",
       "url": "https://twitter.com/__alpoge__/status/2130080183470411888",
       "hn": {
-        "points": 756,
+        "points": 757,
         "comments": 717,
         "discussionUrl": "https://news.ycombinator.com/item?id=50802204"
       },
@@ -676,7 +660,7 @@
       "title": "Senators at Jensen Huang's Hearing Got $1.2M in Anthropic-Related Donations",
       "url": "https://www.ibtimes.co.uk/anthropic-linked-contributions-senate-banking-committee-1837380",
       "hn": {
-        "points": 564,
+        "points": 565,
         "comments": 295,
         "discussionUrl": "https://news.ycombinator.com/item?id=50812001"
       },
@@ -715,9 +699,9 @@
   ],
   "stats": {
     "sources": 78,
-    "sourcesOk": 78,
-    "candidates": 5379,
-    "stories": 34
+    "sourcesOk": 76,
+    "candidates": 5339,
+    "stories": 33
   },
   "sourceHealth": [
     {
@@ -725,546 +709,546 @@
       "ok": true,
       "items": 15,
       "newest": "2026-12-09T04:01:29.000Z",
-      "ms": 688
+      "ms": 161
     },
     {
       "id": "importai",
-      "ok": true,
-      "items": 20,
-      "newest": "2026-12-07T14:02:45.000Z",
-      "ms": 158
+      "ok": false,
+      "items": 0,
+      "newest": null,
+      "error": "HTTP 403 from importai.substack.com"
     },
     {
       "id": "latentspace",
       "ok": true,
       "items": 20,
       "newest": "2026-12-08T16:00:00.000Z",
-      "ms": 1939
+      "ms": 464
     },
     {
       "id": "interconnects",
       "ok": true,
       "items": 20,
       "newest": "2026-12-07T22:01:39.000Z",
-      "ms": 254
+      "ms": 195
     },
     {
       "id": "oneuseful",
       "ok": true,
       "items": 20,
       "newest": "2026-11-30T22:03:20.000Z",
-      "ms": 434
+      "ms": 226
     },
     {
       "id": "aheadofai",
       "ok": true,
       "items": 20,
       "newest": "2026-11-15T12:10:37.000Z",
-      "ms": 461
+      "ms": 292
     },
     {
       "id": "lilianweng",
       "ok": true,
       "items": 53,
       "newest": "2026-07-04T00:00:00.000Z",
-      "ms": 721
+      "ms": 280
     },
     {
       "id": "chiphuyen",
       "ok": true,
       "items": 10,
       "newest": "2025-01-16T00:00:00.000Z",
-      "ms": 1638
+      "ms": 559
     },
     {
       "id": "openai",
       "ok": true,
       "items": 1450,
       "newest": "2026-12-08T18:00:00.000Z",
-      "ms": 619
+      "ms": 373
     },
     {
       "id": "deepmind",
       "ok": true,
       "items": 100,
       "newest": "2026-12-08T14:20:38.000Z",
-      "ms": 1204
+      "ms": 441
     },
     {
       "id": "googleresearch",
       "ok": true,
       "items": 100,
       "newest": "2026-12-08T22:34:04.000Z",
-      "ms": 1317
+      "ms": 827
     },
     {
       "id": "eugeneyan",
       "ok": true,
       "items": 215,
       "newest": "2026-11-22T00:00:00.000Z",
-      "ms": 959
+      "ms": 290
     },
     {
       "id": "hamel",
       "ok": true,
       "items": 20,
       "newest": "2026-10-20T07:00:00.000Z",
-      "ms": 1314
+      "ms": 319
     },
     {
       "id": "normaltech",
       "ok": true,
       "items": 20,
       "newest": "2026-11-23T20:12:32.000Z",
-      "ms": 724
+      "ms": 308
     },
     {
       "id": "dwarkesh",
       "ok": true,
       "items": 20,
       "newest": "2026-12-02T19:23:03.000Z",
-      "ms": 494
+      "ms": 317
     },
     {
       "id": "huggingface",
       "ok": true,
       "items": 930,
       "newest": "2026-12-08T20:06:21.000Z",
-      "ms": 425
+      "ms": 296
     },
     {
       "id": "pragmatic",
       "ok": true,
       "items": 20,
       "newest": "2026-12-08T16:59:28.000Z",
-      "ms": 243
+      "ms": 281
     },
     {
       "id": "bytebytego",
       "ok": true,
       "items": 20,
       "newest": "2026-12-08T16:30:50.000Z",
-      "ms": 258
+      "ms": 235
     },
     {
       "id": "refactoring",
       "ok": true,
       "items": 20,
       "newest": "2026-12-07T11:01:14.000Z",
-      "ms": 524
+      "ms": 277
     },
     {
       "id": "tidyfirst",
-      "ok": true,
-      "items": 20,
-      "newest": "2026-12-08T14:02:14.000Z",
-      "ms": 935
+      "ok": false,
+      "items": 0,
+      "newest": null,
+      "error": "HTTP 403 from tidyfirst.substack.com"
     },
     {
       "id": "registerspill",
       "ok": true,
       "items": 20,
       "newest": "2026-11-21T18:15:30.000Z",
-      "ms": 431
+      "ms": 271
     },
     {
       "id": "netflix",
       "ok": true,
       "items": 10,
       "newest": "2026-12-07T17:01:02.000Z",
-      "ms": 606
+      "ms": 381
     },
     {
       "id": "cloudflare",
       "ok": true,
       "items": 20,
       "newest": "2026-12-08T19:06:08.000Z",
-      "ms": 243
+      "ms": 218
     },
     {
       "id": "meta",
       "ok": true,
       "items": 9,
       "newest": "2026-12-07T17:06:43.000Z",
-      "ms": 401
+      "ms": 335
     },
     {
       "id": "github",
       "ok": true,
       "items": 10,
       "newest": "2026-12-08T20:06:26.000Z",
-      "ms": 590
+      "ms": 341
     },
     {
       "id": "stripe",
       "ok": true,
       "items": 10,
       "newest": "2026-12-08T00:00:00.000Z",
-      "ms": 508
+      "ms": 238
     },
     {
       "id": "slack",
       "ok": true,
       "items": 8,
       "newest": "2026-07-14T16:10:08.000Z",
-      "ms": 368
+      "ms": 212
     },
     {
       "id": "airbnb",
       "ok": true,
       "items": 10,
       "newest": "2026-11-17T18:01:03.000Z",
-      "ms": 485
+      "ms": 315
     },
     {
       "id": "pinterest",
       "ok": true,
       "items": 10,
       "newest": "2026-12-07T20:01:01.000Z",
-      "ms": 885
+      "ms": 356
     },
     {
       "id": "dropbox",
       "ok": true,
       "items": 10,
       "newest": "2026-11-05T14:00:00.000Z",
-      "ms": 1536
+      "ms": 732
     },
     {
       "id": "shopify",
       "ok": true,
       "items": 447,
       "newest": "2026-12-08T13:57:57.000Z",
-      "ms": 233
+      "ms": 211
     },
     {
       "id": "spotify",
       "ok": true,
       "items": 5,
       "newest": "2026-11-27T14:00:11.000Z",
-      "ms": 1365
+      "ms": 726
     },
     {
       "id": "zalando",
       "ok": true,
       "items": 100,
       "newest": "2026-12-01T23:00:00.000Z",
-      "ms": 937
+      "ms": 360
     },
     {
       "id": "honeycomb",
       "ok": true,
       "items": 50,
       "newest": "2026-12-07T14:00:00.000Z",
-      "ms": 557
+      "ms": 724
     },
     {
       "id": "fowler",
       "ok": true,
       "items": 30,
       "newest": "2026-12-05T14:40:00.000Z",
-      "ms": 2014
+      "ms": 646
     },
     {
       "id": "charity",
       "ok": true,
       "items": 20,
       "newest": "2026-10-08T18:50:46.000Z",
-      "ms": 1055
+      "ms": 558
     },
     {
       "id": "jvns",
       "ok": true,
       "items": 20,
       "newest": "2026-09-27T00:00:00.000Z",
-      "ms": 917
+      "ms": 535
     },
     {
       "id": "danluu",
       "ok": true,
       "items": 128,
       "newest": "2026-11-02T00:00:00.000Z",
-      "ms": 2252
+      "ms": 488
     },
     {
       "id": "brooker",
       "ok": true,
       "items": 170,
       "newest": "2026-12-08T00:00:00.000Z",
-      "ms": 3963
+      "ms": 733
     },
     {
       "id": "murat",
       "ok": true,
       "items": 25,
       "newest": "2026-12-07T01:44:42.206Z",
-      "ms": 1806
+      "ms": 482
     },
     {
       "id": "hillel",
       "ok": true,
       "items": 30,
       "newest": "2026-11-19T15:40:32.000Z",
-      "ms": 882
+      "ms": 431
     },
     {
       "id": "eatonphil",
       "ok": true,
       "items": 217,
       "newest": "2026-12-02T00:00:00.000Z",
-      "ms": 3421
+      "ms": 875
     },
     {
       "id": "matklad",
       "ok": true,
       "items": 10,
       "newest": "2026-10-29T00:00:00.000Z",
-      "ms": 324
+      "ms": 144
     },
     {
       "id": "mitchellh",
       "ok": true,
       "items": 55,
       "newest": "2026-11-06T00:00:00.000Z",
-      "ms": 279
+      "ms": 248
     },
     {
       "id": "fasterthanlime",
       "ok": true,
       "items": 25,
       "newest": "2025-12-31T22:00:00.000Z",
-      "ms": 1720
+      "ms": 549
     },
     {
       "id": "armin",
       "ok": true,
       "items": 10,
       "newest": "2026-11-28T00:00:00.000Z",
-      "ms": 1442
+      "ms": 352
     },
     {
       "id": "rust",
       "ok": true,
       "items": 10,
       "newest": "2026-11-27T00:00:00.000Z",
-      "ms": 1294
+      "ms": 367
     },
     {
       "id": "go",
       "ok": true,
       "items": 10,
       "newest": "2026-11-10T00:00:00.000Z",
-      "ms": 2408
+      "ms": 366
     },
     {
       "id": "lwn",
       "ok": true,
       "items": 15,
       "newest": "2026-12-08T19:13:12.000Z",
-      "ms": 2512
+      "ms": 266
     },
     {
       "id": "flyio",
       "ok": true,
       "items": 40,
       "newest": "2026-11-23T00:00:00.000Z",
-      "ms": 1880
+      "ms": 662
     },
     {
       "id": "tailscale",
       "ok": true,
       "items": 15,
       "newest": "2026-12-07T19:30:00.000Z",
-      "ms": 611
+      "ms": 168
     },
     {
       "id": "semianalysis",
       "ok": true,
       "items": 20,
       "newest": "2026-12-04T22:19:30.000Z",
-      "ms": 806
+      "ms": 140
     },
     {
       "id": "krebs",
       "ok": true,
       "items": 10,
       "newest": "2026-12-09T00:42:14.000Z",
-      "ms": 217
+      "ms": 491
     },
     {
       "id": "schneier",
       "ok": true,
       "items": 10,
       "newest": "2026-12-08T12:07:27.000Z",
-      "ms": 287
+      "ms": 442
     },
     {
       "id": "projectzero",
       "ok": true,
       "items": 10,
       "newest": "2026-11-23T08:00:00.000Z",
-      "ms": 1892
+      "ms": 2260
     },
     {
       "id": "trailofbits",
       "ok": true,
       "items": 20,
       "newest": "2026-12-08T12:00:00.000Z",
-      "ms": 1444
+      "ms": 914
     },
     {
       "id": "bleeping",
       "ok": true,
       "items": 15,
       "newest": "2026-12-09T08:25:38.000Z",
-      "ms": 296
+      "ms": 394
     },
     {
       "id": "riskybiz",
       "ok": true,
       "items": 15,
       "newest": "2026-12-09T04:31:46.000Z",
-      "ms": 541
+      "ms": 423
     },
     {
       "id": "stratechery",
       "ok": true,
       "items": 10,
       "newest": "2026-12-08T11:00:00.000Z",
-      "ms": 412
+      "ms": 368
     },
     {
       "id": "benevans",
       "ok": true,
       "items": 20,
       "newest": "2026-09-03T21:26:04.000Z",
-      "ms": 1308
+      "ms": 669
     },
     {
       "id": "platformer",
       "ok": true,
       "items": 15,
       "newest": "2026-12-01T01:40:33.000Z",
-      "ms": 317
+      "ms": 308
     },
     {
       "id": "exponentialview",
       "ok": true,
       "items": 20,
       "newest": "2026-12-07T15:40:04.000Z",
-      "ms": 543
+      "ms": 88
     },
     {
       "id": "lenny",
       "ok": true,
       "items": 20,
       "newest": "2026-12-08T14:31:17.000Z",
-      "ms": 666
+      "ms": 199
     },
     {
       "id": "notboring",
       "ok": true,
       "items": 20,
       "newest": "2026-12-08T13:57:07.000Z",
-      "ms": 754
+      "ms": 277
     },
     {
       "id": "404media",
       "ok": true,
       "items": 15,
       "newest": "2026-12-08T20:00:32.000Z",
-      "ms": 530
+      "ms": 344
     },
     {
       "id": "restofworld",
       "ok": true,
       "items": 12,
       "newest": "2026-12-07T11:00:00.000Z",
-      "ms": 191
+      "ms": 257
     },
     {
       "id": "techreview",
       "ok": true,
       "items": 10,
       "newest": "2026-12-08T17:00:00.000Z",
-      "ms": 502
+      "ms": 284
     },
     {
       "id": "ars",
       "ok": true,
       "items": 20,
       "newest": "2026-12-08T19:44:47.000Z",
-      "ms": 455
+      "ms": 290
     },
     {
       "id": "verge",
       "ok": true,
       "items": 10,
       "newest": "2026-12-08T22:37:20.000Z",
-      "ms": 285
+      "ms": 271
     },
     {
       "id": "spectrum",
       "ok": true,
       "items": 30,
       "newest": "2026-12-07T19:00:01.000Z",
-      "ms": 497
+      "ms": 376
     },
     {
       "id": "quanta",
       "ok": true,
       "items": 5,
       "newest": "2026-12-02T14:55:39.000Z",
-      "ms": 147
+      "ms": 241
     },
     {
       "id": "comeau",
       "ok": true,
       "items": 91,
       "newest": "2026-12-01T11:00:00.000Z",
-      "ms": 784
+      "ms": 446
     },
     {
       "id": "jakearchibald",
       "ok": true,
       "items": 10,
       "newest": "2026-10-15T01:00:00.000Z",
-      "ms": 1082
+      "ms": 375
     },
     {
       "id": "shadeed",
       "ok": true,
       "items": 170,
       "newest": "2026-11-26T00:00:00.000Z",
-      "ms": 781
+      "ms": 324
     },
     {
       "id": "smashing",
       "ok": true,
       "items": 40,
       "newest": "2026-12-08T10:00:00.000Z",
-      "ms": 1114
+      "ms": 542
     },
     {
       "id": "webdev",
       "ok": true,
       "items": 10,
       "newest": "2026-10-02T07:00:00.000Z",
-      "ms": 693
+      "ms": 697
     },
     {
       "id": "vercel",
       "ok": true,
       "items": 100,
       "newest": "2026-12-08T21:34:00.000Z",
-      "ms": 442
+      "ms": 347
     },
     {
       "id": "chromedev",
       "ok": true,
       "items": 10,
       "newest": "2026-10-07T07:00:00.000Z",
-      "ms": 858
+      "ms": 419
     }
   ],
   "signalErrors": []
