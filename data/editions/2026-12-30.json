@@ -1,0 +1,1178 @@
+{
+  "date": "2026-12-30",
+  "issue": 23,
+  "color": {
+    "day": "Wednesday",
+    "name": "Viridian",
+    "bg": "#0B7A5C",
+    "ink": "#FFFFFF"
+  },
+  "generatedAt": "2026-12-30T12:40:51.198Z",
+  "leadId": "krebs:https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/",
+  "coverIds": [
+    "matklad:https://matklad.github.io/2026/12/30/history-of-human-condition.html",
+    "interconnects:https://www.interconnects.ai/p/2026-interconnects-year-in-review",
+    "techreview:https://www.technologyreview.com/2026/12/30/1153957/climate-good-news-bad-news-2026/",
+    "refactoring:https://refactoring.fm/p/end-of-the-year-reflections"
+  ],
+  "sections": [
+    {
+      "id": "ai",
+      "stories": [
+        {
+          "id": "interconnects:https://www.interconnects.ai/p/2026-interconnects-year-in-review",
+          "url": "https://www.interconnects.ai/p/2026-interconnects-year-in-review",
+          "title": "2026 Interconnects year in review",
+          "dek": null,
+          "excerpt": "This was an unexpected transition year for me. I left Ai2 , where I felt we were going from strength to strength in building great Olmo models, to my new path at Trillium Labs . This took much longer than I expected.…",
+          "author": "Nathan Lambert",
+          "published": "2026-12-29T21:40:05.000Z",
+          "image": "https://substackcdn.com/image/fetch/$s_!DWEd!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F43917ec8-bed5-4c69-9e1c-d2c9f80963fc_1024x768.jpeg",
+          "sourceId": "interconnects",
+          "sourceName": "Interconnects",
+          "kind": "newsletter",
+          "section": "ai",
+          "signal": null,
+          "score": 3.63
+        },
+        {
+          "id": "simonw:https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/",
+          "url": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/",
+          "title": "Datasette video advent calendar retrospective",
+          "dek": null,
+          "excerpt": "From December 1st to 25th I published a short daily video illustrating one of the features that we added to the Datasette ecosystem of tools over the course of 2026. I recorded 22 of these videos and Alex Garcia made the other…",
+          "author": "",
+          "published": "2026-12-29T20:24:35.000Z",
+          "image": "https://static.simonwillison.net/static/2026/datasette-advent-grid.webp",
+          "sourceId": "simonw",
+          "sourceName": "Simon Willison",
+          "kind": "blog",
+          "section": "ai",
+          "signal": null,
+          "score": 3.56
+        },
+        {
+          "id": "restofworld:https://restofworld.org/2026/ai-glacier-disaster-warning-himalayas/?utm_source=rss&utm_medium=rss&utm_campaign=feeds",
+          "url": "https://restofworld.org/2026/ai-glacier-disaster-warning-himalayas/?utm_source=rss&utm_medium=rss&utm_campaign=feeds",
+          "title": "When glaciers collapse, minutes matter. Can AI improve disaster warnings?",
+          "dek": null,
+          "excerpt": "Advanced sensors and AI forecasting, combined with traditional knowledge, can help communities anticipate catastrophic disasters like the one in Nepal this year.",
+          "author": "Siddharth Gumber",
+          "published": "2026-12-30T11:00:00.000Z",
+          "image": "https://fastly.restofworld.org/uploads/2026/12/GettyImages-1188124996-CROP.jpg?width=380&dpr=2&crop=16:9",
+          "sourceId": "restofworld",
+          "sourceName": "Rest of World",
+          "kind": "news",
+          "section": "ai",
+          "signal": null,
+          "score": 3.06
+        },
+        {
+          "id": "techreview:https://www.technologyreview.com/2026/12/30/1151811/job-titles-nicholas-card-neural-implant-trainer/",
+          "url": "https://www.technologyreview.com/2026/12/30/1151811/job-titles-nicholas-card-neural-implant-trainer/",
+          "title": "Job titles of the future: Neural implant trainer",
+          "dek": null,
+          "excerpt": "One morning in the summer of 2023, Nicholas Card sat down for the first of 84 training sessions with Casey Harrell, a climate activist whose speech was greatly impaired by amyotrophic lateral sclerosis (ALS). Days earlier, surgeons had implanted four microelectrode arrays…",
+          "author": "Christina Szalinski",
+          "published": "2026-12-30T10:00:00.000Z",
+          "image": null,
+          "sourceId": "techreview",
+          "sourceName": "MIT Technology Review",
+          "kind": "news",
+          "section": "ai",
+          "signal": null,
+          "score": 3.01
+        },
+        {
+          "id": "latentspace:https://latent.space/p/ainews-gemini-4-breach/",
+          "url": "https://latent.space/p/ainews-gemini-4-breach/",
+          "title": "AI Engineer Europe: the Major Themes of 2027",
+          "dek": null,
+          "excerpt": "December 29, 2026 — CFP closes tomorrow!",
+          "author": "swyx .ai",
+          "published": "2026-12-30T10:40:07.000Z",
+          "image": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/71ea648f-2f75-487a-9bdc-b39b2b5d21d7/image.png?t=1798626028",
+          "sourceId": "latentspace",
+          "sourceName": "Latent Space",
+          "kind": "newsletter",
+          "section": "ai",
+          "signal": null,
+          "score": 2.89
+        },
+        {
+          "id": "latentspace:https://latent.space/p/dailygram/",
+          "url": "https://latent.space/p/dailygram/",
+          "title": "The Future of Computing Is a Conversation — Kwindla Hultman Kramer, Deepgram",
+          "dek": null,
+          "excerpt": "You ask a conference concierge which talk to go to next. It finds the right session and gives you the right room number. How long did you spend listening to dead air? Kwindla Hultman Kramer, co-founder of Daily and Head of Open…",
+          "author": "Latent.Space",
+          "published": "2026-12-29T21:57:06.000Z",
+          "image": "https://i.ytimg.com/vi/Qsw8ZwEOick/maxresdefault.jpg",
+          "sourceId": "latentspace",
+          "sourceName": "Latent Space",
+          "kind": "newsletter",
+          "section": "ai",
+          "signal": null,
+          "score": 2.48
+        },
+        {
+          "id": "verge:https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic",
+          "title": "The year AI hacked it all",
+          "dek": null,
+          "excerpt": "2026 was the year of fibermaxxing, Robert Pattinson's omnipresence, and the Knicks' historic championship run. It was also, undoubtedly, the year of AI security disasters - and the people trying to stop them. Starting in April, AI cybersecurity hiccups came fast and…",
+          "author": "Hayden Field",
+          "published": "2026-12-30T12:00:00.000Z",
+          "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/AI-HACK.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+          "sourceId": "verge",
+          "sourceName": "The Verge",
+          "kind": "news",
+          "section": "ai",
+          "signal": null,
+          "score": 1.63
+        }
+      ]
+    },
+    {
+      "id": "engineering",
+      "stories": [
+        {
+          "id": "refactoring:https://refactoring.fm/p/end-of-the-year-reflections",
+          "url": "https://refactoring.fm/p/end-of-the-year-reflections",
+          "title": "End of the year reflections ✨",
+          "dek": null,
+          "excerpt": "My 2026 in review, a weekly podcast, and three predictions for 2027.",
+          "author": "Luca Rossi",
+          "published": "2026-12-30T11:02:24.000Z",
+          "image": "https://substackcdn.com/image/fetch/$s_!ljB4!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8386d021-fd0c-439d-a43f-33c3556bf644_4096x2543.jpeg",
+          "sourceId": "refactoring",
+          "sourceName": "Refactoring",
+          "kind": "newsletter",
+          "section": "engineering",
+          "signal": null,
+          "score": 2.91
+        },
+        {
+          "id": "tidyfirst:https://newsletter.kentbeck.com/p/human-need-economics-orxx-through",
+          "url": "https://newsletter.kentbeck.com/p/human-need-economics-orxx-through",
+          "title": "Human Need: Economics OrXX Through Humanity",
+          "dek": null,
+          "excerpt": "(Can’t put strikethroughs in Substack titles.)",
+          "author": "Kent Beck",
+          "published": "2026-12-28T15:42:30.000Z",
+          "image": "https://substackcdn.com/image/fetch/$s_!frhk!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe9c89511-e63e-4017-a4b6-3b97f21f6a20_521x377.png",
+          "sourceId": "tidyfirst",
+          "sourceName": "Tidy First?",
+          "kind": "newsletter",
+          "section": "engineering",
+          "signal": null,
+          "score": 2.36
+        },
+        {
+          "id": "github:https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+          "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+          "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+          "dek": null,
+          "excerpt": "The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge.",
+          "author": "Pamela Fox",
+          "published": "2026-12-29T16:00:00.000Z",
+          "image": null,
+          "sourceId": "github",
+          "sourceName": "GitHub Engineering",
+          "kind": "company",
+          "section": "engineering",
+          "signal": null,
+          "score": 2.28
+        },
+        {
+          "id": "honeycomb:https://www.honeycomb.io/blog/best-incident-management-software-sre-teams",
+          "url": "https://www.honeycomb.io/blog/best-incident-management-software-sre-teams",
+          "title": "Best Incident Management Software for SRE Teams: Ten Tools for 2026",
+          "dek": null,
+          "excerpt": "A comparison of incident management platforms for SRE teams, plus how Honeycomb's observability connects incident coordination to the production evidence behind a fix.",
+          "author": "Honeycomb Team",
+          "published": "2026-12-29T14:00:00.000Z",
+          "image": null,
+          "sourceId": "honeycomb",
+          "sourceName": "Honeycomb",
+          "kind": "company",
+          "section": "engineering",
+          "signal": null,
+          "score": 2.22
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "stories": [
+        {
+          "id": "matklad:https://matklad.github.io/2026/12/30/history-of-human-condition.html",
+          "url": "https://matklad.github.io/2026/12/30/history-of-human-condition.html",
+          "title": "A Brief History of Human Condition",
+          "dek": null,
+          "excerpt": "Not related to programming. Instead, I want to write a bit about a hobby of mine: the big sweep of the history of humanity. I am very much not an expert, expect major embarrassing mistakes in what follows. But perhaps some surprising…",
+          "author": "Alex Kladov",
+          "published": "2026-12-30T00:00:00.000Z",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Hieronymus_Bosch_-_The_Garden_of_Earthly_Delights_-_The_Earthly_Paradise_%28Garden_of_Eden%29.jpg",
+          "sourceId": "matklad",
+          "sourceName": "matklad",
+          "kind": "blog",
+          "section": "systems",
+          "signal": null,
+          "score": 3.76
+        },
+        {
+          "id": "fasterthanlime:https://fasterthanli.me/articles/where-to-find-me-2027",
+          "url": "https://fasterthanli.me/articles/where-to-find-me-2027",
+          "title": "Where to find me",
+          "dek": null,
+          "excerpt": "I deleted my Mastodon account today. It had 13K followers. That’s why I kept it around a while, despite knowing that I would be met with hostility whenever I posted anything about what I was actually working on. For example, right now…",
+          "author": "",
+          "published": "2026-12-29T22:07:00.000Z",
+          "image": "https://fasterthanli.me/_share/articles/where-to-find-me-2027.png?v=eba074b0827bf072",
+          "sourceId": "fasterthanlime",
+          "sourceName": "fasterthanlime",
+          "kind": "blog",
+          "section": "systems",
+          "signal": null,
+          "score": 2.48
+        },
+        {
+          "id": "lwn:https://lwn.net/Articles/1113887/",
+          "url": "https://lwn.net/Articles/1113887/",
+          "title": "In-place memory conversion for confidential VMs",
+          "dek": null,
+          "excerpt": "Confidential computing—the use of hardware to keep virtual-machine (VM) memory private from the host—was a popular topic at KVM Forum 2026, accounting for about a fifth of the talks. This article covers two back-to-back presentations on in-place conversion of memory pages (between…",
+          "author": "jzb",
+          "published": "2026-12-29T14:20:37.000Z",
+          "image": null,
+          "sourceId": "lwn",
+          "sourceName": "LWN.net",
+          "kind": "news",
+          "section": "systems",
+          "signal": null,
+          "score": 2.23
+        },
+        {
+          "id": "lwn:https://lwn.net/Articles/1116736/",
+          "url": "https://lwn.net/Articles/1116736/",
+          "title": "OpenSSH 10.7 released",
+          "dek": null,
+          "excerpt": "OpenSSH 10.7 has been released with \" an unprecedented number of bug fixes \". This release also constitutes the OpenSSH project's initial response to the growing uncertainty about classical cryptography, especially Finite Field cryptography and Elliptic Curve cryptography in 256-bit prime fields.…",
+          "author": "corbet",
+          "published": "2026-12-28T15:12:20.000Z",
+          "image": null,
+          "sourceId": "lwn",
+          "sourceName": "LWN.net",
+          "kind": "news",
+          "section": "systems",
+          "signal": null,
+          "score": 1.72
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "stories": [
+        {
+          "id": "krebs:https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/",
+          "url": "https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/",
+          "title": "Happy 17th Birthday to KrebsOnSecurity.com",
+          "dek": null,
+          "excerpt": "KrebsOnSecurity celebrates its 17th anniversary today! Congratulations on making it through a rather tumultuous year that ceaselessly tested us on nearly everything we've learned about security. Despite featuring far fewer stories than ever before, somehow this blog attracted a record number of…",
+          "author": "BrianKrebs",
+          "published": "2026-12-29T23:17:21.000Z",
+          "image": "https://krebsonsecurity.com/wp-content/uploads/2026/12/ss-17.png",
+          "sourceId": "krebs",
+          "sourceName": "Krebs on Security",
+          "kind": "blog",
+          "section": "security",
+          "signal": {
+            "hn": {
+              "points": 302,
+              "comments": 24,
+              "discussionUrl": "https://news.ycombinator.com/item?id=51111927"
+            },
+            "lobsters": null
+          },
+          "score": 6.45
+        },
+        {
+          "id": "bleeping:https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/",
+          "url": "https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/",
+          "title": "Coinbase says Christmas Day hack didn't affect customer funds",
+          "dek": null,
+          "excerpt": "Coinbase, one of the world's largest cryptocurrency exchanges, says that attackers behind a crypto theft incident on Christmas Day didn't steal any customer funds.",
+          "author": "Sergiu Gatlan",
+          "published": "2026-12-30T09:16:32.000Z",
+          "image": null,
+          "sourceId": "bleeping",
+          "sourceName": "BleepingComputer",
+          "kind": "news",
+          "section": "security",
+          "signal": null,
+          "score": 1.56
+        },
+        {
+          "id": "bleeping:https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/",
+          "url": "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/",
+          "title": "New BunkerBuster Linux kernel flaw lets attackers bypass firewalls",
+          "dek": null,
+          "excerpt": "A 12-year-old Linux kernel security flaw (dubbed BunkerBuster) can let remote attackers bypass host-based IPv6 firewall rules and reach internal or restricted network services like SSH, even when the firewall explicitly blocks external access.",
+          "author": "Sergiu Gatlan",
+          "published": "2026-12-30T08:14:11.000Z",
+          "image": null,
+          "sourceId": "bleeping",
+          "sourceName": "BleepingComputer",
+          "kind": "news",
+          "section": "security",
+          "signal": null,
+          "score": 1.53
+        }
+      ]
+    },
+    {
+      "id": "industry",
+      "stories": [
+        {
+          "id": "techreview:https://www.technologyreview.com/2026/12/30/1153957/climate-good-news-bad-news-2026/",
+          "url": "https://www.technologyreview.com/2026/12/30/1153957/climate-good-news-bad-news-2026/",
+          "title": "Here are the climate highs and lows of 2026",
+          "dek": null,
+          "excerpt": "Covering climate change in any given year requires making sense of a mishmash of advances and setbacks. We’re constantly bombarded with news of technological breakthroughs, market stumbles, policy progress, and worsening climate impacts. But 2026 was a particularly whiplash-inducing year. Renewable power…",
+          "author": "Casey Crownhart, James Temple",
+          "published": "2026-12-30T10:00:00.000Z",
+          "image": null,
+          "sourceId": "techreview",
+          "sourceName": "MIT Technology Review",
+          "kind": "news",
+          "section": "industry",
+          "signal": null,
+          "score": 3.01
+        },
+        {
+          "id": "techreview:https://www.technologyreview.com/2026/12/30/1154540/roundtables-unveiling-the-10-breakthrough-technologies-of-2027/",
+          "url": "https://www.technologyreview.com/2026/12/30/1154540/roundtables-unveiling-the-10-breakthrough-technologies-of-2027/",
+          "title": "Roundtables: Unveiling the 10 Breakthrough Technologies of 2027",
+          "dek": null,
+          "excerpt": "Tuesday, January 12, 2027 Each year, MIT Technology Review publishes an annual list of the top ten breakthrough technologies that will have the greatest impact on how we live and work in the future. Join editor in chief Mat Honan, executive editor…",
+          "author": "MIT Technology Review",
+          "published": "2026-12-30T10:00:00.000Z",
+          "image": "https://wp.technologyreview.com/wp-content/uploads/2024/01/Mat-Honan-1.png",
+          "sourceId": "techreview",
+          "sourceName": "MIT Technology Review",
+          "kind": "news",
+          "section": "industry",
+          "signal": null,
+          "score": 3.01
+        },
+        {
+          "id": "exponentialview:https://www.exponentialview.co/p/ai-economy-2027",
+          "url": "https://www.exponentialview.co/p/ai-economy-2027",
+          "title": "What to watch in the AI economy in 2027",
+          "dek": null,
+          "excerpt": "$200 billion of AI spend and the signals that matter for the year ahead",
+          "author": "",
+          "published": "2026-12-30T08:30:53.000Z",
+          "image": "https://substackcdn.com/image/youtube/w_728,c_limit/Vyt_GAGdio4",
+          "sourceId": "exponentialview",
+          "sourceName": "Exponential View",
+          "kind": "newsletter",
+          "section": "industry",
+          "signal": null,
+          "score": 2.78
+        },
+        {
+          "id": "spectrum:https://spectrum.ieee.org/teen-mentors-stem-research",
+          "url": "https://spectrum.ieee.org/teen-mentors-stem-research",
+          "title": "Teen Mentors Open the Door to STEM Research",
+          "dek": null,
+          "excerpt": "Seventh-grader Tejaswini Adivi stood in front of a crowded Stata Center room in October and presented a research paper she’d co-authored on axonal degeneration at the IEEE MIT Undergraduate Research Technology Conference . Her mentor and co-author, 10th-grader Diana Soltani, presented with…",
+          "author": "Liz Wegerer",
+          "published": "2026-12-29T19:00:03.000Z",
+          "image": "https://spectrum.ieee.org/media-library/a-classroom-of-middle-school-students-working-on-origami-at-their-desks.jpg?id=69028399&width=980",
+          "sourceId": "spectrum",
+          "sourceName": "IEEE Spectrum",
+          "kind": "news",
+          "section": "industry",
+          "signal": null,
+          "score": 2.37
+        },
+        {
+          "id": "spectrum:https://spectrum.ieee.org/moon-radio-spectrum",
+          "url": "https://spectrum.ieee.org/moon-radio-spectrum",
+          "title": "Who Gets the Moon’s Radio Spectrum?",
+          "dek": null,
+          "excerpt": "In October and November of 2027, representatives from an expected 160 or so countries will meet in Shanghai to parcel out radio frequencies for different applications— on Earth , and now on the moon, too. They’ll gather at the International Telecommunication Union…",
+          "author": "Margo Anderson",
+          "published": "2026-12-29T15:00:03.000Z",
+          "image": "https://spectrum.ieee.org/media-library/digital-collage-of-earth-and-moon-linked-by-colorful-geometric-data-patterns.png?id=68942953&width=980",
+          "sourceId": "spectrum",
+          "sourceName": "IEEE Spectrum",
+          "kind": "news",
+          "section": "industry",
+          "signal": null,
+          "score": 2.25
+        },
+        {
+          "id": "404media:https://www.404media.co/sure-looks-like-insider-trading/",
+          "url": "https://www.404media.co/sure-looks-like-insider-trading/",
+          "title": "Sure looks like insider trading",
+          "dek": null,
+          "excerpt": "A bunch of fresh Polymarket accounts made bets on the U.S. striking Cuba. What amazing timing.",
+          "author": "Joseph Cox",
+          "published": "2026-12-29T15:22:03.000Z",
+          "image": "https://storage.ghost.io/c/0f/76/0f76b548-bc58-4f25-abc3-3f5ebca07da4/content/images/2026/12/HanBNB_XwAAEzQs.jpeg",
+          "sourceId": "404media",
+          "sourceName": "404 Media",
+          "kind": "news",
+          "section": "industry",
+          "signal": null,
+          "score": 2.11
+        },
+        {
+          "id": "verge:https://www.theverge.com/news/1063453/cuba-us-strikes-energy-gas-shipping-costs",
+          "url": "https://www.theverge.com/news/1063453/cuba-us-strikes-energy-gas-shipping-costs",
+          "title": "Trump’s strikes on Cuba put key energy shipping routes at risk",
+          "dek": null,
+          "excerpt": "The Trump administration's attacks on Cuban military facilities this week suddenly thrust the security of major oil and gas shipping lanes into question. The US is the world's biggest exporter of liquefied natural gas (LNG) used for electricity and heating, and nearly…",
+          "author": "Justine Calma",
+          "published": "2026-12-29T23:24:45.000Z",
+          "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-1240122286.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+          "sourceId": "verge",
+          "sourceName": "The Verge",
+          "kind": "news",
+          "section": "industry",
+          "signal": null,
+          "score": 1.34
+        }
+      ]
+    },
+    {
+      "id": "web",
+      "stories": [
+        {
+          "id": "vercel:https://vercel.com/changelog/seedance-2-6-flash-now-available-on-ai-gateway",
+          "url": "https://vercel.com/changelog/seedance-2-6-flash-now-available-on-ai-gateway",
+          "title": "Seedance 2.6 Flash now available on AI Gateway",
+          "dek": null,
+          "excerpt": "",
+          "author": "Jerilyn Zheng",
+          "published": "2026-12-22T00:00:00.000Z",
+          "image": null,
+          "sourceId": "vercel",
+          "sourceName": "Vercel",
+          "kind": "company",
+          "section": "web",
+          "signal": null,
+          "score": 0.5
+        },
+        {
+          "id": "vercel:https://vercel.com/changelog/debug-request-latency-with-vercel-httpstat",
+          "url": "https://vercel.com/changelog/debug-request-latency-with-vercel-httpstat",
+          "title": "Debug request latency with vercel httpstat",
+          "dek": null,
+          "excerpt": "",
+          "author": "Maya Lekhi",
+          "published": "2026-12-21T07:00:00.000Z",
+          "image": null,
+          "sourceId": "vercel",
+          "sourceName": "Vercel",
+          "kind": "company",
+          "section": "web",
+          "signal": null,
+          "score": 0.5
+        }
+      ]
+    }
+  ],
+  "wire": [
+    {
+      "title": "Unauthorized exfiltration from a testing environment",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "hn": {
+        "points": 1698,
+        "comments": 852,
+        "discussionUrl": "https://news.ycombinator.com/item?id=51104011"
+      },
+      "lobsters": {
+        "points": 23,
+        "comments": 4,
+        "discussionUrl": "https://lobste.rs/s/gr2lrw/unauthorized_exfiltration_from_testing"
+      }
+    },
+    {
+      "title": "A 26-year-old glibc bug that gives you root without a password",
+      "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+      "hn": {
+        "points": 1188,
+        "comments": 520,
+        "discussionUrl": "https://news.ycombinator.com/item?id=51109070"
+      },
+      "lobsters": {
+        "points": 36,
+        "comments": 12,
+        "discussionUrl": "https://lobste.rs/s/ldpnxo/glibc_local_privilege_escalation_bug"
+      }
+    },
+    {
+      "title": "Why is everyone excited to be unemployed?",
+      "url": "https://foal.neocities.org/post/llm_programming",
+      "hn": null,
+      "lobsters": {
+        "points": 87,
+        "comments": 96,
+        "discussionUrl": "https://lobste.rs/s/b4ne78/why_is_everyone_excited_be_unemployed"
+      }
+    },
+    {
+      "title": "I'm starting to feel like I need a lawyer present when talking to Claude",
+      "url": "https://twitter.com/dennisivy11/status/2137618379943084101",
+      "hn": {
+        "points": 969,
+        "comments": 426,
+        "discussionUrl": "https://news.ycombinator.com/item?id=51104148"
+      },
+      "lobsters": null
+    },
+    {
+      "title": "niri v26.12 released",
+      "url": "https://mastodon.online/@YaLTeR/117870110467920545",
+      "hn": null,
+      "lobsters": {
+        "points": 61,
+        "comments": 4,
+        "discussionUrl": "https://lobste.rs/s/zlspto/niri_v26_12_released"
+      }
+    },
+    {
+      "title": "Europe's Electricity, Live",
+      "url": "https://380kv.eu/",
+      "hn": {
+        "points": 788,
+        "comments": 357,
+        "discussionUrl": "https://news.ycombinator.com/item?id=51106419"
+      },
+      "lobsters": null
+    },
+    {
+      "title": "Why Anthropic is a bad company",
+      "url": "https://osano.ai/words/anthropic-is-evil",
+      "hn": {
+        "points": 732,
+        "comments": 344,
+        "discussionUrl": "https://news.ycombinator.com/item?id=51107845"
+      },
+      "lobsters": null
+    },
+    {
+      "title": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
+      "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
+      "hn": {
+        "points": 712,
+        "comments": 409,
+        "discussionUrl": "https://news.ycombinator.com/item?id=51102198"
+      },
+      "lobsters": null
+    },
+    {
+      "title": "OpenRouter for Uncensored Models",
+      "url": "https://openuncensored.com",
+      "hn": {
+        "points": 712,
+        "comments": 245,
+        "discussionUrl": "https://news.ycombinator.com/item?id=51097527"
+      },
+      "lobsters": null
+    },
+    {
+      "title": "The next wave of software innovation will come from removing layers",
+      "url": "https://serce.me/posts/2026-12-29-the-next-wave-of-software-innovation-will-come-from-removing-layers",
+      "hn": {
+        "points": 312,
+        "comments": 193,
+        "discussionUrl": "https://news.ycombinator.com/item?id=51105149"
+      },
+      "lobsters": {
+        "points": 25,
+        "comments": 39,
+        "discussionUrl": "https://lobste.rs/s/ohjgm2/next_wave_software_innovation_will_come"
+      }
+    },
+    {
+      "title": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments",
+      "url": "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072",
+      "hn": {
+        "points": 684,
+        "comments": 279,
+        "discussionUrl": "https://news.ycombinator.com/item?id=51114459"
+      },
+      "lobsters": null
+    },
+    {
+      "title": "Ask HN: Best short but information dense books?",
+      "url": "https://news.ycombinator.com/item?id=51109767",
+      "hn": {
+        "points": 635,
+        "comments": 427,
+        "discussionUrl": "https://news.ycombinator.com/item?id=51109767"
+      },
+      "lobsters": null
+    }
+  ],
+  "stats": {
+    "sources": 78,
+    "sourcesOk": 78,
+    "candidates": 4413,
+    "stories": 27
+  },
+  "sourceHealth": [
+    {
+      "id": "simonw",
+      "ok": true,
+      "items": 15,
+      "newest": "2026-12-29T20:24:35.000Z",
+      "ms": 144
+    },
+    {
+      "id": "importai",
+      "ok": true,
+      "items": 20,
+      "newest": "2026-12-07T14:02:45.000Z",
+      "ms": 83
+    },
+    {
+      "id": "latentspace",
+      "ok": true,
+      "items": 20,
+      "newest": "2026-12-30T10:40:07.000Z",
+      "ms": 441
+    },
+    {
+      "id": "interconnects",
+      "ok": true,
+      "items": 20,
+      "newest": "2026-12-29T21:40:05.000Z",
+      "ms": 186
+    },
+    {
+      "id": "oneuseful",
+      "ok": true,
+      "items": 20,
+      "newest": "2026-12-21T19:38:51.000Z",
+      "ms": 213
+    },
+    {
+      "id": "aheadofai",
+      "ok": true,
+      "items": 20,
+      "newest": "2026-12-21T23:10:40.000Z",
+      "ms": 203
+    },
+    {
+      "id": "lilianweng",
+      "ok": true,
+      "items": 53,
+      "newest": "2026-07-04T00:00:00.000Z",
+      "ms": 165
+    },
+    {
+      "id": "chiphuyen",
+      "ok": true,
+      "items": 10,
+      "newest": "2025-01-16T00:00:00.000Z",
+      "ms": 644
+    },
+    {
+      "id": "openai",
+      "ok": true,
+      "items": 1492,
+      "newest": "2026-12-23T00:00:00.000Z",
+      "ms": 269
+    },
+    {
+      "id": "deepmind",
+      "ok": true,
+      "items": 100,
+      "newest": "2026-12-27T14:50:31.000Z",
+      "ms": 299
+    },
+    {
+      "id": "googleresearch",
+      "ok": true,
+      "items": 100,
+      "newest": "2026-12-23T15:21:00.000Z",
+      "ms": 743
+    },
+    {
+      "id": "eugeneyan",
+      "ok": true,
+      "items": 217,
+      "newest": "2026-12-26T00:00:00.000Z",
+      "ms": 206
+    },
+    {
+      "id": "hamel",
+      "ok": true,
+      "items": 20,
+      "newest": "2026-12-17T08:00:00.000Z",
+      "ms": 237
+    },
+    {
+      "id": "normaltech",
+      "ok": true,
+      "items": 20,
+      "newest": "2026-11-23T20:12:32.000Z",
+      "ms": 181
+    },
+    {
+      "id": "dwarkesh",
+      "ok": true,
+      "items": 20,
+      "newest": "2026-12-22T17:17:06.000Z",
+      "ms": 213
+    },
+    {
+      "id": "huggingface",
+      "ok": true,
+      "items": 100,
+      "newest": "2026-12-21T18:12:39.000Z",
+      "ms": 211
+    },
+    {
+      "id": "pragmatic",
+      "ok": true,
+      "items": 20,
+      "newest": "2026-12-23T13:02:41.000Z",
+      "ms": 160
+    },
+    {
+      "id": "bytebytego",
+      "ok": true,
+      "items": 20,
+      "newest": "2026-12-28T16:30:59.000Z",
+      "ms": 142
+    },
+    {
+      "id": "refactoring",
+      "ok": true,
+      "items": 20,
+      "newest": "2026-12-30T11:02:24.000Z",
+      "ms": 131
+    },
+    {
+      "id": "tidyfirst",
+      "ok": true,
+      "items": 20,
+      "newest": "2026-12-28T15:42:30.000Z",
+      "ms": 192
+    },
+    {
+      "id": "registerspill",
+      "ok": true,
+      "items": 20,
+      "newest": "2026-11-21T18:15:30.000Z",
+      "ms": 149
+    },
+    {
+      "id": "netflix",
+      "ok": true,
+      "items": 10,
+      "newest": "2026-12-28T16:47:45.000Z",
+      "ms": 268
+    },
+    {
+      "id": "cloudflare",
+      "ok": true,
+      "items": 20,
+      "newest": "2026-12-23T20:11:04.000Z",
+      "ms": 138
+    },
+    {
+      "id": "meta",
+      "ok": true,
+      "items": 9,
+      "newest": "2026-12-28T17:00:17.000Z",
+      "ms": 164
+    },
+    {
+      "id": "github",
+      "ok": true,
+      "items": 10,
+      "newest": "2026-12-29T16:00:00.000Z",
+      "ms": 185
+    },
+    {
+      "id": "stripe",
+      "ok": true,
+      "items": 10,
+      "newest": "2026-12-18T00:00:00.000Z",
+      "ms": 154
+    },
+    {
+      "id": "slack",
+      "ok": true,
+      "items": 8,
+      "newest": "2026-12-09T18:24:35.000Z",
+      "ms": 172
+    },
+    {
+      "id": "airbnb",
+      "ok": true,
+      "items": 10,
+      "newest": "2026-11-17T18:01:03.000Z",
+      "ms": 276
+    },
+    {
+      "id": "pinterest",
+      "ok": true,
+      "items": 10,
+      "newest": "2026-12-11T20:01:01.000Z",
+      "ms": 662
+    },
+    {
+      "id": "dropbox",
+      "ok": true,
+      "items": 10,
+      "newest": "2026-12-23T16:00:00.000Z",
+      "ms": 653
+    },
+    {
+      "id": "shopify",
+      "ok": true,
+      "items": 447,
+      "newest": "2026-12-08T13:57:57.000Z",
+      "ms": 251
+    },
+    {
+      "id": "spotify",
+      "ok": true,
+      "items": 5,
+      "newest": "2026-11-27T14:00:11.000Z",
+      "ms": 614
+    },
+    {
+      "id": "zalando",
+      "ok": true,
+      "items": 100,
+      "newest": "2026-12-01T23:00:00.000Z",
+      "ms": 189
+    },
+    {
+      "id": "honeycomb",
+      "ok": true,
+      "items": 50,
+      "newest": "2026-12-29T14:00:00.000Z",
+      "ms": 119
+    },
+    {
+      "id": "fowler",
+      "ok": true,
+      "items": 30,
+      "newest": "2026-12-21T20:38:00.000Z",
+      "ms": 705
+    },
+    {
+      "id": "charity",
+      "ok": true,
+      "items": 20,
+      "newest": "2026-10-08T18:50:46.000Z",
+      "ms": 541
+    },
+    {
+      "id": "jvns",
+      "ok": true,
+      "items": 20,
+      "newest": "2026-09-27T00:00:00.000Z",
+      "ms": 204
+    },
+    {
+      "id": "danluu",
+      "ok": true,
+      "items": 128,
+      "newest": "2026-11-02T00:00:00.000Z",
+      "ms": 391
+    },
+    {
+      "id": "brooker",
+      "ok": true,
+      "items": 170,
+      "newest": "2026-12-08T00:00:00.000Z",
+      "ms": 982
+    },
+    {
+      "id": "murat",
+      "ok": true,
+      "items": 25,
+      "newest": "2026-12-24T21:34:13.619Z",
+      "ms": 2060
+    },
+    {
+      "id": "hillel",
+      "ok": true,
+      "items": 30,
+      "newest": "2026-12-22T17:07:43.000Z",
+      "ms": 76
+    },
+    {
+      "id": "eatonphil",
+      "ok": true,
+      "items": 30,
+      "newest": "2026-12-20T00:00:00.000Z",
+      "ms": 529
+    },
+    {
+      "id": "matklad",
+      "ok": true,
+      "items": 10,
+      "newest": "2026-12-30T00:00:00.000Z",
+      "ms": 411
+    },
+    {
+      "id": "mitchellh",
+      "ok": true,
+      "items": 55,
+      "newest": "2026-11-06T00:00:00.000Z",
+      "ms": 96
+    },
+    {
+      "id": "fasterthanlime",
+      "ok": true,
+      "items": 25,
+      "newest": "2026-12-29T22:07:00.000Z",
+      "ms": 635
+    },
+    {
+      "id": "armin",
+      "ok": true,
+      "items": 10,
+      "newest": "2026-12-27T00:00:00.000Z",
+      "ms": 118
+    },
+    {
+      "id": "rust",
+      "ok": true,
+      "items": 10,
+      "newest": "2026-12-24T00:00:00.000Z",
+      "ms": 76
+    },
+    {
+      "id": "go",
+      "ok": true,
+      "items": 10,
+      "newest": "2026-12-17T00:00:00.000Z",
+      "ms": 220
+    },
+    {
+      "id": "lwn",
+      "ok": true,
+      "items": 15,
+      "newest": "2026-12-29T14:20:37.000Z",
+      "ms": 257
+    },
+    {
+      "id": "flyio",
+      "ok": true,
+      "items": 40,
+      "newest": "2026-12-23T00:00:00.000Z",
+      "ms": 536
+    },
+    {
+      "id": "tailscale",
+      "ok": true,
+      "items": 15,
+      "newest": "2026-12-23T15:00:00.000Z",
+      "ms": 76
+    },
+    {
+      "id": "semianalysis",
+      "ok": true,
+      "items": 20,
+      "newest": "2026-12-23T14:03:11.000Z",
+      "ms": 72
+    },
+    {
+      "id": "krebs",
+      "ok": true,
+      "items": 10,
+      "newest": "2026-12-29T23:17:21.000Z",
+      "ms": 140
+    },
+    {
+      "id": "schneier",
+      "ok": true,
+      "items": 10,
+      "newest": "2026-12-29T12:04:28.000Z",
+      "ms": 61
+    },
+    {
+      "id": "projectzero",
+      "ok": true,
+      "items": 10,
+      "newest": "2026-12-18T08:00:00.000Z",
+      "ms": 289
+    },
+    {
+      "id": "trailofbits",
+      "ok": true,
+      "items": 20,
+      "newest": "2026-12-23T12:00:00.000Z",
+      "ms": 211
+    },
+    {
+      "id": "bleeping",
+      "ok": true,
+      "items": 15,
+      "newest": "2026-12-30T09:16:32.000Z",
+      "ms": 74
+    },
+    {
+      "id": "riskybiz",
+      "ok": true,
+      "items": 15,
+      "newest": "2026-12-23T16:49:42.000Z",
+      "ms": 113
+    },
+    {
+      "id": "stratechery",
+      "ok": true,
+      "items": 10,
+      "newest": "2026-12-22T15:04:04.000Z",
+      "ms": 94
+    },
+    {
+      "id": "benevans",
+      "ok": true,
+      "items": 20,
+      "newest": "2026-09-03T21:26:04.000Z",
+      "ms": 614
+    },
+    {
+      "id": "platformer",
+      "ok": true,
+      "items": 15,
+      "newest": "2026-12-18T01:22:44.000Z",
+      "ms": 137
+    },
+    {
+      "id": "exponentialview",
+      "ok": true,
+      "items": 20,
+      "newest": "2026-12-30T08:30:53.000Z",
+      "ms": 152
+    },
+    {
+      "id": "lenny",
+      "ok": true,
+      "items": 20,
+      "newest": "2026-12-28T16:01:03.000Z",
+      "ms": 135
+    },
+    {
+      "id": "notboring",
+      "ok": true,
+      "items": 20,
+      "newest": "2026-12-25T13:23:43.000Z",
+      "ms": 221
+    },
+    {
+      "id": "404media",
+      "ok": true,
+      "items": 15,
+      "newest": "2026-12-29T15:22:03.000Z",
+      "ms": 164
+    },
+    {
+      "id": "restofworld",
+      "ok": true,
+      "items": 12,
+      "newest": "2026-12-30T11:00:00.000Z",
+      "ms": 154
+    },
+    {
+      "id": "techreview",
+      "ok": true,
+      "items": 10,
+      "newest": "2026-12-30T10:00:00.000Z",
+      "ms": 144
+    },
+    {
+      "id": "ars",
+      "ok": true,
+      "items": 20,
+      "newest": "2026-12-28T13:00:38.000Z",
+      "ms": 128
+    },
+    {
+      "id": "verge",
+      "ok": true,
+      "items": 10,
+      "newest": "2026-12-30T12:00:00.000Z",
+      "ms": 53
+    },
+    {
+      "id": "spectrum",
+      "ok": true,
+      "items": 30,
+      "newest": "2026-12-29T19:00:03.000Z",
+      "ms": 69
+    },
+    {
+      "id": "quanta",
+      "ok": true,
+      "items": 5,
+      "newest": "2026-12-21T16:25:56.000Z",
+      "ms": 47
+    },
+    {
+      "id": "comeau",
+      "ok": true,
+      "items": 91,
+      "newest": "2026-12-01T11:00:00.000Z",
+      "ms": 255
+    },
+    {
+      "id": "jakearchibald",
+      "ok": true,
+      "items": 10,
+      "newest": "2026-10-15T01:00:00.000Z",
+      "ms": 126
+    },
+    {
+      "id": "shadeed",
+      "ok": true,
+      "items": 171,
+      "newest": "2026-12-21T00:00:00.000Z",
+      "ms": 129
+    },
+    {
+      "id": "smashing",
+      "ok": true,
+      "items": 40,
+      "newest": "2026-12-29T10:00:00.000Z",
+      "ms": 347
+    },
+    {
+      "id": "webdev",
+      "ok": true,
+      "items": 10,
+      "newest": "2026-12-14T08:00:00.000Z",
+      "ms": 260
+    },
+    {
+      "id": "vercel",
+      "ok": true,
+      "items": 100,
+      "newest": "2026-12-26T23:44:00.000Z",
+      "ms": 152
+    },
+    {
+      "id": "chromedev",
+      "ok": true,
+      "items": 10,
+      "newest": "2026-12-17T08:00:00.000Z",
+      "ms": 326
+    }
+  ],
+  "signalErrors": []
+}
